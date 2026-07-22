@@ -1,3 +1,5 @@
+import { TYPE } from './src/styles/tokens.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -22,6 +24,15 @@ export default {
         amber:     '#E0A33E',
         'amber-soft': '#F3E7CC',
         line:      '#E7E2D5',
+        'navy-hover': '#0c1a2b',
+      },
+      fontSize: {
+        display: [`${TYPE.display}px`, { lineHeight: '1.2' }],
+        title:   [`${TYPE.title}px`,   { lineHeight: '1.3' }],
+        heading: [`${TYPE.heading}px`, { lineHeight: '1.4' }],
+        body:    [`${TYPE.body}px`,    { lineHeight: '1.7' }],
+        caption: [`${TYPE.caption}px`, { lineHeight: '1.6' }],
+        micro:   [`${TYPE.micro}px`,   { lineHeight: '1.5' }],
       },
       animation: {
         'crumple': 'crumple 0.85s cubic-bezier(0.4, 0, 1, 1) forwards',

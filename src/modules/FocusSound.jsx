@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // 집중 소리 — '집중이 안 될 때' 코너. 앰비언트 믹서.
@@ -15,6 +16,7 @@ const LAYERS = [
 const MAXOF = Object.fromEntries(LAYERS.map((l) => [l.key, l.max]))
 
 export default function FocusSound({ onExit }) {
+  const [phase, setPhase] = useState('intro')
   const [levels, setLevels] = useState({ rain: 0, waves: 0, wind: 0, brown: 0, fire: 0 })
   const { isMuted } = useSpeech()
   const mutedRef = useRef(isMuted); mutedRef.current = isMuted
@@ -81,6 +83,22 @@ export default function FocusSound({ onExit }) {
   }
   const resetAll = () => { LAYERS.forEach((l) => setLevel(l.key, 0)) }
   const anyOn = Object.values(levels).some((v) => v > 0)
+
+  if (phase === 'intro') {
+    return (
+      <ModuleFrame onExit={onExit} dark>
+        <div className="min-h-screen" style={{ background: 'radial-gradient(ellipse at 50% 30%, #1b2a40 0%, #0e1a2c 80%)' }}>
+          <ModuleIntro
+            dark
+            title="집중 소리"
+            desc={'비·파도·바람·모닥불을 섞어\n나만의 배경음을 만들어요.'}
+            cta="소리 고르기"
+            onStart={() => setPhase('mixer')}
+          />
+        </div>
+      </ModuleFrame>
+    )
+  }
 
   return (
     <ModuleFrame onExit={onExit} dark>

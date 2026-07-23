@@ -12,6 +12,13 @@ const OBSERVE_TEXTS = [
   '어떤 행동을 하려고 했나요',
 ]
 
+// 'stop' 단계 원 색 — 네온 빨강 대신 팔레트에 앉는 따뜻한 테라코타(경고 의도는 유지)
+const STOP_COLORS = {
+  pulse: '#A84A30',
+  gradient: 'radial-gradient(circle at 38% 32%, #C4603F 0%, #A84A30 55%, #8F3D28 100%)',
+  shadow: '0 0 0 3px #A84A30, 0 12px 40px rgba(143,61,40,0.38)',
+}
+
 const delay = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export default function StopCard({ onExit }) {
@@ -74,20 +81,20 @@ export default function StopCard({ onExit }) {
           <div className="text-center animate-fade-in flex flex-col items-center">
             {/* 강렬한 빨간 원 안의 STOP */}
             <div className="relative mb-10" style={{ width: 260, height: 260 }}>
-              <div className="absolute inset-0 rounded-full animate-stop-pulse" style={{ background: '#DC2626', opacity: 0.18 }} />
+              <div className="absolute inset-0 rounded-full animate-stop-pulse" style={{ background: STOP_COLORS.pulse, opacity: 0.18 }} />
               <div
                 className="absolute inset-0 m-auto rounded-full flex items-center justify-center"
                 style={{
                   width: 220, height: 220,
-                  background: 'radial-gradient(circle at 38% 32%, #ef4444 0%, #dc2626 55%, #b91c1c 100%)',
+                  background: STOP_COLORS.gradient,
                   border: '7px solid #fff',
-                  boxShadow: '0 0 0 3px #dc2626, 0 12px 40px rgba(220,38,38,0.4)',
+                  boxShadow: STOP_COLORS.shadow,
                 }}
               >
                 <span className="font-serif text-white tracking-[0.06em]" style={{ fontWeight: 700, fontSize: 62 }}>STOP</span>
               </div>
             </div>
-            <p className="text-[16px] font-light text-[#b91c1c] tracking-wide">
+            <p className="text-[16px] font-light text-[#8F3D28] tracking-wide">
               지금, 하던 것을 멈춰요
             </p>
           </div>

@@ -223,11 +223,19 @@ function MindIcon() {
           <stop offset="0%" stopColor="#E0A33E" stopOpacity="0.28" />
           <stop offset="100%" stopColor="#E0A33E" stopOpacity="0" />
         </radialGradient>
+        {/* 머릿속 젬 — 소프트 라이트 그라데이션(하드 회색선 대체) */}
+        <radialGradient id="mind-gem" cx="42%" cy="34%" r="72%">
+          <stop offset="0%" stopColor="#FBFAF4" />
+          <stop offset="70%" stopColor="#F1ECDF" />
+          <stop offset="100%" stopColor="#ECE6D8" />
+        </radialGradient>
       </defs>
       <circle cx="52" cy="50" r="50" fill="url(#mi-halo)" />
-      {/* 머리 옆모습 */}
+      {/* 머리 옆모습 — 젬 채움 + 아주 옅은 윤곽(회색 클립아트 제거) */}
       <path d="M 30 82 Q 18 56, 34 38 Q 50 20, 74 30 Q 90 38, 86 58 Q 84 70, 74 72 Q 72 82, 66 82 L 66 90 L 44 90 L 44 82 Z"
-        fill="#fff" stroke="#c9c2b2" strokeWidth="1.6" strokeLinejoin="round" />
+        fill="url(#mind-gem)" stroke="rgba(17,35,56,0.06)" strokeWidth="1" strokeLinejoin="round" />
+      {/* 좌상단 젬 광택 */}
+      <ellipse cx="44" cy="42" rx="10" ry="7" fill="#ffffff" opacity="0.55" style={{ transform: 'rotate(-18deg)', transformOrigin: '44px 42px' }} />
       {/* 떠다니는 생각 점 */}
       {dots.map(([x, y, r], i) => (
         <circle key={i} cx={x + 6} cy={y} r={r} fill="#E0A33E" opacity={0.5 + (i % 3) * 0.15}

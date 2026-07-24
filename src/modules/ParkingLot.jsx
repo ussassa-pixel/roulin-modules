@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // 딴생각 주차장 — '집중이 안 될 때' 코너.
@@ -171,28 +172,23 @@ export default function ParkingLot({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>딴생각 주차장</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-              집중하려는데 자꾸 딴 게 떠오르죠.<br />
-              튀어나오는 생각을 여기 잠깐 주차해 둬요.
-            </p>
-            <p className="text-[12px] text-r-gray-soft mb-12">나중에 꺼내 '진짜 할 일'만 골라낼 수 있어요.</p>
-            <button onClick={() => setPhase('running')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">
-              주차하기
+        <ModuleIntro
+          title="딴생각 주차장"
+          desc={'집중하려는데 자꾸 딴 게 떠오르죠.\n튀어나오는 생각을 여기 잠깐 주차해 둬요.'}
+          hint="나중에 꺼내 '진짜 할 일'만 골라낼 수 있어요."
+          art={<Gem motif="stone" tint="#8CA3C4" />}
+          cta="주차하기"
+          onStart={() => setPhase('running')}
+        >
+          {parked.length > 0 && (
+            <button
+              onClick={startReview}
+              className="w-full py-4 mt-3 bg-white text-ink border border-line rounded-full hover:border-[#DCD5C4] transition"
+            >
+              지난 주차장 정리하기 ({parked.length}대)
             </button>
-            {parked.length > 0 && (
-              <button
-                onClick={startReview}
-                className="w-full py-4 mt-3 bg-white text-ink border border-line rounded-full hover:border-[#DCD5C4] transition"
-              >
-                지난 주차장 정리하기 ({parked.length}대)
-              </button>
-            )}
-          </div>
-        </div>
+          )}
+        </ModuleIntro>
       </ModuleFrame>
     )
   }

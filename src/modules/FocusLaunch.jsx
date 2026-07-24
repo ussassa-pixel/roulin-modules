@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // 3·2·1 시작 — '집중이 안 될 때' 코너.
@@ -144,18 +145,16 @@ export default function FocusLaunch({ onExit }) {
   )
 
   if (phase === 'intro') {
-    return frame(
-      <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6">
-        <div className="max-w-md w-full text-center animate-fade-up">
-          <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>3 · 2 · 1 시작</p>
-          <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-          <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-            막상 시작이 안 될 때.<br />방해물 치우고, 로켓처럼 발사해요.
-          </p>
-          <p className="text-[12px] text-r-gray-soft mb-12">잘하려는 게 아니라, 그냥 켜는 거예요.</p>
-          <button onClick={() => setPhase('task')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-        </div>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="3 · 2 · 1 시작"
+          desc={'막상 시작이 안 될 때.\n방해물 치우고, 로켓처럼 발사해요.'}
+          hint="잘하려는 게 아니라, 그냥 켜는 거예요."
+          art={<Gem motif="spark" tint="#8CA3C4" />}
+          onStart={() => setPhase('task')}
+        />
+      </ModuleFrame>
     )
   }
 

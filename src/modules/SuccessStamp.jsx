@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // 작은 성공 도장 (부록 success_stamp) — 즉시 자축 리추얼. 근거 주장 없음(성취 측정 아님).
@@ -100,17 +101,16 @@ export default function SuccessStamp({ onExit }) {
   }
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>작은 성공 도장</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          방금, 뭔가 해내셨네요.<br />도장 하나 찍고 갈까요?
-        </p>
-        <button onClick={() => setPhase('what')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">
-          찍으러 갈게요
-        </button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="작은 성공 도장"
+          desc={'방금, 뭔가 해내셨네요.\n도장 하나 찍고 갈까요?'}
+          art={<Gem motif="star" tint="#E0A33E" />}
+          cta="찍으러 갈게요"
+          onStart={() => setPhase('what')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'what')

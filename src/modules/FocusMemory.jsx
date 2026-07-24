@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // 집중력 카드 — '집중이 안 될 때' 코너. 메모리 매칭(작업기억·주의).
@@ -103,24 +104,21 @@ export default function FocusMemory({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>집중력 카드</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-              뒤집어 같은 짝을 찾아보세요.<br />어디에 뭐가 있었는지 가만히 기억하며.
-            </p>
-            <p className="text-[12px] text-r-gray-soft mb-10">천천히 해도 돼요. 기억하는 연습이에요.</p>
-            <div className="grid grid-cols-3 gap-2.5">
-              {PAIRS.map((p, i) => (
-                <button key={p} onClick={() => startGame(p)}
-                  className="py-4 rounded-2xl bg-white text-navy border border-line hover:border-[#DCD5C4] transition" style={{ fontWeight: 600 }}>
-                  {['쉬움', '보통', '많이'][i]}<br /><span className="text-[11px] text-r-gray-soft">{p}쌍</span>
-                </button>
-              ))}
-            </div>
+        <ModuleIntro
+          title="집중력 카드"
+          desc={'뒤집어 같은 짝을 찾아보세요.\n어디에 뭐가 있었는지 가만히 기억하며.'}
+          hint="천천히 해도 돼요. 기억하는 연습이에요."
+          art={<Gem motif="cloud" tint="#8CA3C4" />}
+        >
+          <div className="grid grid-cols-3 gap-2.5 mt-2">
+            {PAIRS.map((p, i) => (
+              <button key={p} onClick={() => startGame(p)}
+                className="min-h-[44px] py-4 rounded-2xl bg-white text-navy border border-line hover:border-[#DCD5C4] transition" style={{ fontWeight: 600 }}>
+                {['쉬움', '보통', '많이'][i]}<br /><span className="text-[11px] text-r-gray-soft">{p}쌍</span>
+              </button>
+            ))}
           </div>
-        </div>
+        </ModuleIntro>
       </ModuleFrame>
     )
   }

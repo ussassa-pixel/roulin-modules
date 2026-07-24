@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // 순서대로 — '집중이 안 될 때' 코너. Trail Making(주의·실행기능) 기반.
@@ -94,24 +95,21 @@ export default function FocusOrder({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>순서대로</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-              흩어진 숫자를 1부터 순서대로<br />톡톡 이어 보세요.
-            </p>
-            <p className="text-[12px] text-r-gray-soft mb-10">급하지 않아도 돼요. 틀려도 괜찮아요.</p>
-            <div className="grid grid-cols-3 gap-2.5">
-              {COUNTS.map((n, i) => (
-                <button key={n} onClick={() => startGame(n)}
-                  className="py-4 rounded-2xl bg-white text-navy border border-line hover:border-[#DCD5C4] transition" style={{ fontWeight: 600 }}>
-                  {['짧게', '보통', '길게'][i]}<br /><span className="text-[11px] text-r-gray-soft">{n}개</span>
-                </button>
-              ))}
-            </div>
+        <ModuleIntro
+          title="순서대로"
+          desc={'흩어진 숫자를 1부터 순서대로\n톡톡 이어 보세요.'}
+          hint="급하지 않아도 돼요. 틀려도 괜찮아요."
+          art={<Gem motif="ring" tint="#8CA3C4" />}
+        >
+          <div className="grid grid-cols-3 gap-2.5 mt-2">
+            {COUNTS.map((n, i) => (
+              <button key={n} onClick={() => startGame(n)}
+                className="min-h-[44px] py-4 rounded-2xl bg-white text-navy border border-line hover:border-[#DCD5C4] transition" style={{ fontWeight: 600 }}>
+                {['짧게', '보통', '길게'][i]}<br /><span className="text-[11px] text-r-gray-soft">{n}개</span>
+              </button>
+            ))}
           </div>
-        </div>
+        </ModuleIntro>
       </ModuleFrame>
     )
   }

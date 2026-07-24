@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 결정 저울(2×2) — Janis & Mann(1977) / 동기강화상담 양가감정.
 // 기울기는 사용자가 각 요소에 매긴 '중요도 점수'(=무게) 합으로 정한다.
@@ -51,15 +52,15 @@ export default function DecisionalBalance({ onExit }) {
   }
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>결정 저울</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          마음이 양쪽으로 기울 때,<br />하나씩 저울에 올려볼게요.
-        </p>
-        <button onClick={() => setPhase('decision')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="결정 저울"
+          desc={'마음이 양쪽으로 기울 때,\n하나씩 저울에 올려볼게요.'}
+          art={<Gem motif="stone" tint="#8CA3C4" />}
+          onStart={() => setPhase('decision')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'decision')

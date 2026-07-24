@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import { useSpeech } from '../context/SpeechContext'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 좋은 순간 머무르기 — 음미(Bryant & Veroff) / 확장-구축(Fredrickson).
 // 효과 주장 금지: "머물러 보기" 프레이밍만. 라벨 금지(관찰만).
@@ -29,16 +30,16 @@ export default function SavoringMoment({ onExit }) {
   )
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>좋은 순간 머무르기</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-          오늘, 아주 잠깐이라도<br />괜찮았던 순간이 있었나요?
-        </p>
-        <p className="text-[12px] text-r-gray-soft mb-12">크지 않아도 돼요. 커피 첫 모금 같은 것도.</p>
-        <button onClick={() => setPhase('moment')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="좋은 순간 머무르기"
+          desc={'오늘, 아주 잠깐이라도\n괜찮았던 순간이 있었나요?'}
+          hint="크지 않아도 돼요. 커피 첫 모금 같은 것도."
+          art={<Gem motif="spark" tint="#E0A33E" />}
+          onStart={() => setPhase('moment')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'moment')

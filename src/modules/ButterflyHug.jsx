@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import { useSpeech } from '../context/SpeechContext'
+import { ModuleIntro, Gem } from '../components/kit'
 
 export default function ButterflyHug({ onExit }) {
   const [phase, setPhase] = useState('intro')
@@ -70,38 +71,32 @@ export default function ButterflyHug({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-8">
-          <div className="w-full max-w-sm text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3 leading-snug" style={{ fontWeight: 600 }}>
-              나비 포옹
-            </p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-14 leading-relaxed">
-              양손을 가슴 위에 X자로 얹고<br />
-              화면에 맞춰 좌우 번갈아 가볍게 토닥입니다
-            </p>
-            <div className="space-y-3">
-              <button
-                onClick={() => { setDuration(30); setPhase('running') }}
-                className="w-full py-4 bg-white text-ink rounded-full text-[14px] tracking-wide border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
-              >
-                30초
-              </button>
-              <button
-                onClick={() => { setDuration(60); setPhase('running') }}
-                className="w-full py-4 bg-navy text-white rounded-full text-[14px] tracking-wide active:scale-[0.98] transition"
-              >
-                1분
-              </button>
-              <button
-                onClick={() => { setDuration(120); setPhase('running') }}
-                className="w-full py-4 bg-white text-ink rounded-full text-[14px] tracking-wide border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
-              >
-                2분
-              </button>
-            </div>
+        <ModuleIntro
+          title="나비 포옹"
+          desc={'양손을 가슴 위에 X자로 얹고\n화면에 맞춰 좌우 번갈아 가볍게 토닥입니다'}
+          art={<Gem motif="heart" tint="#D98BA0" />}
+        >
+          <div className="space-y-3 mt-2">
+            <button
+              onClick={() => { setDuration(30); setPhase('running') }}
+              className="w-full py-4 bg-white text-ink rounded-full text-[14px] tracking-wide border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
+            >
+              30초
+            </button>
+            <button
+              onClick={() => { setDuration(60); setPhase('running') }}
+              className="w-full py-4 bg-navy text-white rounded-full text-[14px] tracking-wide active:scale-[0.98] transition"
+            >
+              1분
+            </button>
+            <button
+              onClick={() => { setDuration(120); setPhase('running') }}
+              className="w-full py-4 bg-white text-ink rounded-full text-[14px] tracking-wide border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
+            >
+              2분
+            </button>
           </div>
-        </div>
+        </ModuleIntro>
       </ModuleFrame>
     )
   }

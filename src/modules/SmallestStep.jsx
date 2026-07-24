@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import StepScene from '../components/StepScene'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 가장 작은 한 걸음(2분) — 착수 장벽 낮추기(tiny-step).
 // 목표: 완성이 아니라 '아주 작은 시작'을 강조하고, 현실적인 때를 잡아 부담을 줄이고, 격려로 마무리.
@@ -35,15 +36,15 @@ export default function SmallestStep({ onExit }) {
   )
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>가장 작은 한 걸음</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          막막할 땐<br />부담 없는 아주 작은 시작부터요.
-        </p>
-        <button onClick={() => setPhase('task')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="가장 작은 한 걸음"
+          desc={'막막할 땐\n부담 없는 아주 작은 시작부터요.'}
+          art={<Gem motif="sprout" tint="#8BBF95" />}
+          onStart={() => setPhase('task')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'task')

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import StepScene from '../components/StepScene'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 나의 나침반 — ACT 가치 명료화(Hayes). '왜'를 다룸(행동 모듈의 '무엇을'과 구분).
 // 안전: 라우터 게이트 통과 후에만 추천되는 전제. 의미 상실을 파고들지 않고 '지금 소중한 것 하나'로만 향함.
@@ -22,15 +23,15 @@ export default function ValueCompass({ onExit }) {
   )
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>나의 나침반</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          바쁘게 지내다 보면<br />뭐가 중요했는지 흐려질 때가 있어요.
-        </p>
-        <button onClick={() => setPhase('value')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="나의 나침반"
+          desc={'바쁘게 지내다 보면\n뭐가 중요했는지 흐려질 때가 있어요.'}
+          art={<Gem motif="star" tint="#E0A33E" />}
+          onStart={() => setPhase('value')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'value')

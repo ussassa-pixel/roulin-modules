@@ -2,6 +2,7 @@ import { useState, useRef, useLayoutEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import StepScene from '../components/StepScene'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 관계 렌즈 — 조망 수용 + 욕구 명료화(DBT 대인 효율성의 사전 단계).
 // 말하기 연습(역할극)이 아니라 관점·욕구 정리. 상대 마음을 '맞히는' 게 아님(독심 조장 금지).
@@ -30,15 +31,15 @@ export default function RelationLens({ onExit }) {
   const set = (key, val) => setV((p) => ({ ...p, [key]: val }))
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>관계 렌즈</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          마음에 걸리는 사람이 있나요?<br />잠깐 그 관계를 들여다볼게요.
-        </p>
-        <button onClick={() => { setStep(0); setPhase('step') }} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="관계 렌즈"
+          desc={'마음에 걸리는 사람이 있나요?\n잠깐 그 관계를 들여다볼게요.'}
+          art={<Gem motif="ring" tint="#8CA3C4" />}
+          onStart={() => { setStep(0); setPhase('step') }}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'step') {

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import StepScene from '../components/StepScene'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 실행의도 (If-Then 계획) — Gollwitzer, 1999. cue 구체성이 핵심 레버.
 // 장애물 처리는 의도적으로 제외(=WOOP 담당). 순수 if-then 유지.
@@ -16,18 +17,12 @@ export default function ImplementationIntention({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>실행 의도</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-              마음은 먹었는데<br />자꾸 미루게 되는 일이 있나요?
-            </p>
-            <button onClick={() => setPhase('behavior')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">
-              시작하기
-            </button>
-          </div>
-        </div>
+        <ModuleIntro
+          title="실행 의도"
+          desc={'마음은 먹었는데\n자꾸 미루게 되는 일이 있나요?'}
+          art={<Gem motif="ring" tint="#E0A33E" />}
+          onStart={() => setPhase('behavior')}
+        />
       </ModuleFrame>
     )
   }

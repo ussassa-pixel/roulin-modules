@@ -52,21 +52,28 @@ export function Gem({ motif = 'orb', tint = '#E0A33E', size = 104, className = '
     >
       <defs>
         <radialGradient id={`${uid}-halo`} cx="50%" cy="45%" r="50%">
-          <stop offset="0%" stopColor={tint} stopOpacity="0.28" />
+          <stop offset="0%" stopColor={tint} stopOpacity="0.42" />
           <stop offset="100%" stopColor={tint} stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={`${uid}-fill`} cx="42%" cy="34%" r="72%">
-          <stop offset="0%" stopColor="#FBFAF4" />
-          <stop offset="62%" stopColor="#F3EEE1" />
-          <stop offset="100%" stopColor={tint} stopOpacity="0.45" />
+        {/* 흰 광택 → 틴트로 확실히 넘어가야 크림 배경 위에서 형체가 읽힌다. */}
+        <radialGradient id={`${uid}-fill`} cx="38%" cy="30%" r="78%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+          <stop offset="45%" stopColor={tint} stopOpacity="0.45" />
+          <stop offset="100%" stopColor={tint} stopOpacity="0.9" />
         </radialGradient>
       </defs>
 
       {/* 후광 */}
       <circle cx="52" cy="50" r="50" fill={`url(#${uid}-halo)`} />
 
-      {/* 젬 본체 — 소프트 채움 + 아주 옅은 윤곽(하드 라인 금지) */}
-      <g fill={`url(#${uid}-fill)`} stroke="rgba(17,35,56,0.06)" strokeWidth="1" strokeLinejoin="round">
+      {/* 젬 본체 — 소프트 채움 + 아주 옅은 윤곽(하드 라인 금지) + 은은한 그림자로 입체감 */}
+      <g
+        fill={`url(#${uid}-fill)`}
+        stroke="rgba(17,35,56,0.08)"
+        strokeWidth="1"
+        strokeLinejoin="round"
+        style={{ filter: `drop-shadow(0 5px 12px ${tint}55)` }}
+      >
         <MotifShape name={motif} />
       </g>
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 const STEPS = [
@@ -38,23 +39,13 @@ export default function DrinkingMeditation({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-8">
-          <div className="w-full max-w-sm text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3 leading-snug" style={{ fontWeight: 600 }}>
-              한 잔,<br />천천히 마셔볼게요
-            </p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-14">
-              물, 차, 커피, 무엇이든 괜찮습니다
-            </p>
-            <button
-              onClick={() => setPhase('running')}
-              className="w-full py-4 bg-navy text-white rounded-full text-[14px] tracking-wide active:scale-[0.98] transition"
-            >
-              준비됐어요
-            </button>
-          </div>
-        </div>
+        <ModuleIntro
+          title="한 잔, 천천히 마셔볼게요"
+          desc="물, 차, 커피, 무엇이든 괜찮습니다"
+          art={<Gem motif="drop" tint="#C9A06A" />}
+          cta="준비됐어요"
+          onStart={() => setPhase('running')}
+        />
       </ModuleFrame>
     )
   }

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 
 export default function SandGarden({ onExit }) {
   const [phase, setPhase] = useState('intro')
@@ -173,26 +174,12 @@ export default function SandGarden({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-amber-200/25 blur-3xl animate-drift" />
-          <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-[#E0A33E]/12 blur-3xl animate-drift" style={{ animationDelay: '5s' }} />
-        </div>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6 relative z-10">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>모래 정원</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-sm text-r-gray mb-12 leading-relaxed font-light">
-              손끝으로 모래 위에 천천히 그려 봅니다<br />
-              무엇을 그려도, 그냥 선만 그어도 괜찮습니다
-            </p>
-            <button
-              onClick={() => setPhase('running')}
-              className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition"
-            >
-              시작하기
-            </button>
-          </div>
-        </div>
+        <ModuleIntro
+          title="모래 정원"
+          desc={'손끝으로 모래 위에 천천히 그려 봅니다\n무엇을 그려도, 그냥 선만 그어도 괜찮습니다'}
+          art={<Gem motif="stone" tint="#C9A06A" />}
+          onStart={() => setPhase('running')}
+        />
       </ModuleFrame>
     )
   }

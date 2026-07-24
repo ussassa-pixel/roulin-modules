@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 
 export default function SoundGarden({ onExit }) {
   const [phase, setPhase] = useState('intro')
@@ -83,27 +84,13 @@ export default function SoundGarden({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-violet-200/30 blur-3xl animate-drift" />
-          <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-sky-200/30 blur-3xl animate-drift" style={{ animationDelay: '5s' }} />
-        </div>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6 relative z-10">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>소리 정원</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-sm text-r-gray mb-12 leading-relaxed font-light">
-              화면을 탭하면 소리가 울립니다<br />
-              위아래로 음이 달라져요<br />
-              <span className="text-xs text-r-gray-soft">천천히, 마음 가는 대로</span>
-            </p>
-            <button
-              onClick={() => { initAudio(); setPhase('running') }}
-              className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition"
-            >
-              시작하기
-            </button>
-          </div>
-        </div>
+        <ModuleIntro
+          title="소리 정원"
+          desc={'화면을 탭하면 소리가 울립니다\n위아래로 음이 달라져요'}
+          hint="천천히, 마음 가는 대로"
+          art={<Gem motif="wave" tint="#5FC0C0" />}
+          onStart={() => { initAudio(); setPhase('running') }}
+        />
       </ModuleFrame>
     )
   }

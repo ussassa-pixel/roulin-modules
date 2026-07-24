@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
+import { ModuleIntro, Gem } from '../components/kit'
 import { speakSmart, stopSpeaking } from '../lib/tts'
 
 // 몸 풀어주기 — 연습형. 점진적 근이완(PMR/Jacobson) + 짧은 바디스캔(MBSR).
@@ -31,16 +32,16 @@ export default function BodyRelease({ onExit }) {
   )
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>몸 풀어주기</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-          몸이 하루를 기억하고 있어요.<br />잠깐 풀어줄게요.
-        </p>
-        <p className="text-[12px] text-r-gray-soft mb-12">약 2분 · 앉아서도 누워서도</p>
-        <button onClick={() => setPhase('guide')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="몸 풀어주기"
+          desc={'몸이 하루를 기억하고 있어요.\n잠깐 풀어줄게요.'}
+          hint="약 2분 · 앉아서도 누워서도"
+          art={<Gem motif="wave" tint="#8BBF95" />}
+          onStart={() => setPhase('guide')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'guide')

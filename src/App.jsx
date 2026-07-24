@@ -5,6 +5,7 @@ import CareTrail from './components/CareTrail'
 import DailyActionCard from './components/DailyActionCard'
 import TimeSlotBanner from './components/TimeSlotBanner'
 import CheckIn from './components/CheckIn'
+import { CategoryRow } from './components/CategoryRow'
 import { logCare } from './lib/careLog'
 import { SECTIONS } from './content/sections'
 import PresentMoment from './modules/PresentMoment'
@@ -295,7 +296,6 @@ const EMBEDDED = typeof window !== 'undefined' && window.self !== window.top
 // 정의는 src/content/sections.js — 머문 자국(CareTrail)의 카테고리 색과 한 몸.
 
 function Launcher({ onPick, onCheckIn }) {
-  const [openSection, setOpenSection] = useState(null)
 
   return (
     <div className="min-h-screen bg-cream">
@@ -347,64 +347,12 @@ function Launcher({ onPick, onCheckIn }) {
       {/* ── 머문 자국(돌봄 기록) — 하나씩 쌓인다 ── */}
       <CareTrail />
 
-      {/* ── 카테고리 → 모듈 2단계 (37개를 한 화면에 쏟지 않기) ── */}
-      <div className="max-w-md mx-auto px-6 pb-8">
-        {openSection === null ? (
-          <>
-            <p className="eyebrow mb-4">어떤 시간이 필요하세요?</p>
-            <div className="space-y-3">
-              {SECTIONS.map((s) => (
-                <button
-                  key={s.key}
-                  onClick={() => setOpenSection(s.key)}
-                  className="roulin-card w-full text-left px-6 py-6 block"
-                >
-                  <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-navy" style={{ fontWeight: 600, fontSize: '20px' }}>{s.title}</span>
-                    <span className="tag-pill">{s.ids.length}가지</span>
-                  </div>
-                  <div className="text-r-gray leading-relaxed" style={{ fontSize: '14px' }}>{s.desc}</div>
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          (() => {
-            const section = SECTIONS.find((s) => s.key === openSection)
-            const items = section.ids
-              .map((id) => MODULES.find((m) => m.id === id))
-              .filter(Boolean)
-            return (
-              <>
-                <div className="flex items-center gap-3 mb-4">
-                  <button
-                    onClick={() => setOpenSection(null)}
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-line text-navy/80 text-[12px] hover:bg-white/60 transition"
-                  >
-                    ← 전체 보기
-                  </button>
-                  <p className="eyebrow" style={{ marginBottom: 0 }}>{section.title}</p>
-                </div>
-                <div className="space-y-3">
-                  {items.map((m, i) => (
-                    <button
-                      key={m.id}
-                      onClick={() => onPick(m.id)}
-                      className="roulin-card w-full text-left px-6 py-5 block"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="card-num">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="tag-pill">{m.tag}</span>
-                      </div>
-                      <div className="text-navy mb-1.5" style={{ fontWeight: 600, fontSize: '18px' }}>{m.title}</div>
-                      <div className="text-r-gray leading-relaxed" style={{ fontSize: '13.5px' }}>{m.desc}</div>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )
-          })()
-        )}
+      {/* ── 섹션별 가로 스크롤 행(넷플릭스식) ── */}
+      <div className="max-w-md mx-auto pb-8">
+        <p className="eyebrow px-6 mb-4">어떤 시간이 필요하세요?</p>
+        {SECTIONS.map((s) => (
+          <CategoryRow key={s.key} section={s} modules={MODULES} onPick={onPick} />
+        ))}
       </div>
 
       <p className="text-center text-r-gray-soft pb-12" style={{ fontSize: '12px' }}>

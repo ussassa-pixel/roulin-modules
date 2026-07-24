@@ -10,7 +10,8 @@ const MOTIF_NAMES = [
 function MotifShape({ name }) {
   switch (name) {
     case 'moon':
-      return <path d="M 74 58 A 28 28 0 1 1 48 24 A 22 22 0 0 0 74 58 Z" />
+      // 초승달 — 큰 원(바깥) − 안쪽 원. 공처럼 보이지 않게 안쪽을 크게 파낸다.
+      return <path d="M 62 22 A 32 32 0 1 0 62 82 A 26 26 0 1 1 62 22 Z" />
     case 'leaf':
       return <path d="M 52 82 Q 24 66, 28 40 Q 32 20, 54 22 Q 78 24, 76 46 Q 74 70, 52 82 Z" />
     case 'heart':

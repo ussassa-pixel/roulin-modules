@@ -2,6 +2,18 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { ModuleIntro } from './ModuleIntro'
 
 describe('ModuleIntro', () => {
+  it('onStart가 없으면 CTA를 그리지 않고 children만 렌더한다(시간 선택형)', () => {
+    render(
+      <ModuleIntro title="현재 순간" desc="지금 여기로">
+        <button>1분</button>
+        <button>2분</button>
+      </ModuleIntro>,
+    )
+    expect(screen.queryByRole('button', { name: '시작하기' })).toBeNull()
+    expect(screen.getByRole('button', { name: '1분' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '2분' })).toBeInTheDocument()
+  })
+
   it('hint와 보조 액션(children)을 렌더한다', () => {
     render(
       <ModuleIntro title="오늘의 다정 배달" desc="다정한 말 한마디" hint="남한테 하듯, 나한테도." onStart={() => {}}>

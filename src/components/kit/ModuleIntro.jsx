@@ -30,7 +30,9 @@ export function ModuleIntro({ title, desc, hint, art, cta = '시작하기', onSt
             {hint}
           </p>
         )}
-        <PrimaryButton dark={dark} onClick={onStart}>{cta}</PrimaryButton>
+        {/* onStart가 없으면 CTA를 그리지 않는다 — 시간 선택처럼 진입 액션이 여러 개인 모듈은
+            children으로 직접 넣는다(예: DurationChips). */}
+        {onStart && <PrimaryButton dark={dark} onClick={onStart}>{cta}</PrimaryButton>}
         {children}
       </div>
     </div>

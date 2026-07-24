@@ -7,7 +7,7 @@ const MOTIF_NAMES = [
 ]
 
 // viewBox 104x104 기준, 중심 (52,52). fill/stroke는 부모 <g>가 준다.
-function MotifShape({ name }) {
+function MotifShape({ name, tint }) {
   switch (name) {
     case 'moon':
       // 초승달 — 큰 원(바깥) − 안쪽 원. 공처럼 보이지 않게 안쪽을 크게 파낸다.
@@ -25,11 +25,19 @@ function MotifShape({ name }) {
     case 'wave':
       return <path d="M 20 58 Q 34 40, 52 58 Q 70 76, 84 58 Q 84 78, 52 82 Q 20 78, 20 58 Z" />
     case 'stone':
-      return <ellipse cx="52" cy="56" rx="30" ry="23" />
+      // 조약돌 — 완전한 원과 구분되게 살짝 비대칭.
+      return <path d="M 30 52 Q 26 36, 44 32 Q 66 27, 78 42 Q 86 56, 72 70 Q 54 80, 38 72 Q 28 66, 30 52 Z" />
     case 'cloud':
       return <path d="M 34 70 A 15 15 0 0 1 36 40 A 19 19 0 0 1 70 38 A 16 16 0 0 1 72 70 Z" />
     case 'ring':
-      return <path d="M 52 22 A 30 30 0 1 1 51.9 22 Z M 52 38 A 14 14 0 1 0 52.1 38 Z" fillRule="evenodd" />
+      // 동심원(과녁/렌즈) — 크림 구멍은 크림 배경에 묻히므로, 채운 원 + 안쪽 틴트 선으로
+      // 확실히 '고리'로 읽히게 한다(intention=목표, relationlens=렌즈 의미와도 맞음).
+      return (
+        <>
+          <circle cx="52" cy="52" r="30" />
+          <circle cx="52" cy="52" r="13" fill="none" stroke={tint} strokeOpacity="0.55" strokeWidth="2.5" />
+        </>
+      )
     case 'spark':
       return <path d="M 52 18 Q 58 44, 84 52 Q 58 60, 52 86 Q 46 60, 20 52 Q 46 44, 52 18 Z" />
     case 'orb':
@@ -67,15 +75,16 @@ export function Gem({ motif = 'orb', tint = '#E0A33E', size = 104, className = '
       {/* 후광 */}
       <circle cx="52" cy="50" r="50" fill={`url(#${uid}-halo)`} />
 
-      {/* 젬 본체 — 소프트 채움 + 아주 옅은 윤곽(하드 라인 금지) + 은은한 그림자로 입체감 */}
+      {/* 젬 본체 — 소프트 채움 + 틴트 윤곽(크림 위 실루엣 판독) + 은은한 그림자로 입체감 */}
       <g
         fill={`url(#${uid}-fill)`}
-        stroke="rgba(17,35,56,0.08)"
-        strokeWidth="1"
+        stroke={tint}
+        strokeOpacity="0.4"
+        strokeWidth="1.5"
         strokeLinejoin="round"
         style={{ filter: `drop-shadow(0 5px 12px ${tint}55)` }}
       >
-        <MotifShape name={motif} />
+        <MotifShape name={motif} tint={tint} />
       </g>
 
       {/* 좌상단 광택 */}

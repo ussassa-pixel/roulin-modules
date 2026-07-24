@@ -157,3 +157,7 @@ textarea::placeholder {
   .min-h-screen { min-height: 100dvh; }
   .bg-app { min-height: 100dvh; }
 }
+
+/* 가로 스크롤 행 — 스크롤바 숨김(스와이프만) */
+.row-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.row-scroll::-webkit-scrollbar { display: none; }

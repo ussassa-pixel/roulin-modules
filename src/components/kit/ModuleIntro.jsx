@@ -1,10 +1,11 @@
 import { cn } from '../../lib/cn'
 import { PrimaryButton } from './Button'
 
-// 표준 모듈 인트로: 제목 + 앰버 디바이더 + (art) + 설명 + CTA.
+// 표준 모듈 인트로: 제목 + 앰버 디바이더 + (art) + 설명 + (hint) + CTA + (children=보조 액션).
 // ModuleFrame 안에서 렌더되는 것을 전제(상단 소리/나가기 버튼은 ModuleFrame가 제공).
 // 세이프에어리어 상/하 패딩으로 노치·홈 인디케이터를 피한다.
-export function ModuleIntro({ title, desc, art, cta = '시작하기', onStart, dark = false }) {
+// dark일 때 배경은 호출자 책임(모듈마다 고유 그라데이션을 쓰므로 여기서 정하지 않는다).
+export function ModuleIntro({ title, desc, hint, art, cta = '시작하기', onStart, dark = false, children }) {
   return (
     <div
       className={cn(
@@ -20,11 +21,17 @@ export function ModuleIntro({ title, desc, art, cta = '시작하기', onStart, d
         <div className="w-8 h-px bg-amber/60 mx-auto my-3" />
         {art && <div className="my-6 flex justify-center">{art}</div>}
         {desc && (
-          <p className={cn('text-body font-light leading-relaxed mb-10', dark ? 'text-white/70' : 'text-r-gray')}>
+          <p className={cn('text-body font-light leading-relaxed whitespace-pre-line', hint ? 'mb-2' : 'mb-10', dark ? 'text-white/70' : 'text-r-gray')}>
             {desc}
           </p>
         )}
+        {hint && (
+          <p className={cn('text-caption mb-10 whitespace-pre-line', dark ? 'text-white/40' : 'text-r-gray-soft')}>
+            {hint}
+          </p>
+        )}
         <PrimaryButton dark={dark} onClick={onStart}>{cta}</PrimaryButton>
+        {children}
       </div>
     </div>
   )

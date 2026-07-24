@@ -2,6 +2,21 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { ModuleIntro } from './ModuleIntro'
 
 describe('ModuleIntro', () => {
+  it('hint와 보조 액션(children)을 렌더한다', () => {
+    render(
+      <ModuleIntro title="오늘의 다정 배달" desc="다정한 말 한마디" hint="남한테 하듯, 나한테도." onStart={() => {}}>
+        <button>그동안 건넨 말들</button>
+      </ModuleIntro>,
+    )
+    expect(screen.getByText('남한테 하듯, 나한테도.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '그동안 건넨 말들' })).toBeInTheDocument()
+  })
+
+  it('desc의 줄바꿈(\\n)이 whitespace-pre-line으로 유지된다', () => {
+    render(<ModuleIntro title="t" desc={'첫 줄\n둘째 줄'} onStart={() => {}} />)
+    expect(screen.getByText(/첫 줄/).className).toContain('whitespace-pre-line')
+  })
+
   it('제목·설명·기본 CTA를 렌더한다', () => {
     render(<ModuleIntro title="걱정 나무" desc="함께 살펴볼게요" onStart={() => {}} />)
     expect(screen.getByText('걱정 나무')).toBeInTheDocument()

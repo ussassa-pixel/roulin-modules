@@ -76,25 +76,16 @@ export default function ButterflyHug({ onExit }) {
           desc={'양손을 가슴 위에 X자로 얹고\n화면에 맞춰 좌우 번갈아 가볍게 토닥입니다'}
           art={<Gem motif="heart" tint="#D98BA0" />}
         >
-          <div className="space-y-3 mt-2">
-            <button
-              onClick={() => { setDuration(30); setPhase('running') }}
-              className="w-full py-4 bg-white text-ink rounded-full text-[14px] tracking-wide border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
-            >
-              30초
-            </button>
-            <button
-              onClick={() => { setDuration(60); setPhase('running') }}
-              className="w-full py-4 bg-navy text-white rounded-full text-[14px] tracking-wide active:scale-[0.98] transition"
-            >
-              1분
-            </button>
-            <button
-              onClick={() => { setDuration(120); setPhase('running') }}
-              className="w-full py-4 bg-white text-ink rounded-full text-[14px] tracking-wide border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
-            >
-              2분
-            </button>
+          <div className="flex gap-2 justify-center mt-2">
+            {[[30, '30초'], [60, '1분'], [120, '2분']].map(([sec, label]) => (
+              <button
+                key={sec}
+                onClick={() => { setDuration(sec); setPhase('running') }}
+                className="min-h-[44px] px-5 py-2.5 rounded-full text-[14px] tracking-wide bg-white text-ink border border-line active:scale-[0.98] transition hover:border-[#DCD5C4]"
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </ModuleIntro>
       </ModuleFrame>

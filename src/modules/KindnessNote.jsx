@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 오늘의 다정 배달 (부록 kindness_note) — 능동 자기다정(자기자비, Neff 계열).
 // 기존과의 구분(카피로 지킬 것): 위로 뽑기 = 앱이 주는 위로(수동 수신),
@@ -48,23 +49,23 @@ export default function KindnessNote({ onExit }) {
   }
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>오늘의 다정 배달</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-2 leading-relaxed">
-          오늘 나에게,<br />다정한 말 한마디 건네볼까요?
-        </p>
-        <p className="text-[12px] text-r-gray-soft mb-12">남한테 하듯, 나한테도.</p>
-        <button onClick={() => setPhase('write')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">
-          한마디 써볼게요
-        </button>
-        {savedCount > 0 && (
-          <button onClick={() => setPhase('archive')} className="mt-4 text-[12px] text-r-gray-soft hover:text-r-gray tracking-wide transition">
-            그동안 나에게 건넨 말들 ({savedCount})
-          </button>
-        )}
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="오늘의 다정 배달"
+          desc={'오늘 나에게,\n다정한 말 한마디 건네볼까요?'}
+          hint="남한테 하듯, 나한테도."
+          art={<Gem motif="heart" tint="#E0A33E" />}
+          cta="한마디 써볼게요"
+          onStart={() => setPhase('write')}
+        >
+          {savedCount > 0 && (
+            <button onClick={() => setPhase('archive')} className="mt-4 text-[12px] text-r-gray-soft hover:text-r-gray tracking-wide transition">
+              그동안 나에게 건넨 말들 ({savedCount})
+            </button>
+          )}
+        </ModuleIntro>
+      </ModuleFrame>
     )
 
   if (phase === 'write')

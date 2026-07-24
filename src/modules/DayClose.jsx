@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
 import StepScene from '../components/StepScene'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 하루 닫기 — 취침 전 걱정 미루기 + 인지 오프로딩 + 전환 의례.
 // 매듭(완료감) + 이월(내일로) + 닫기(의례)의 3박자. 야간 사용 전제: 저자극·각성 억제(느낌표 최소).
@@ -24,15 +25,15 @@ export default function DayClose({ onExit }) {
   )
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>하루 닫기</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          오늘 하루, 아직 열려 있는 느낌인가요?<br />같이 닫아볼게요.
-        </p>
-        <button onClick={() => setPhase('done')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="하루 닫기"
+          desc={'오늘 하루, 아직 열려 있는 느낌인가요?\n같이 닫아볼게요.'}
+          art={<Gem motif="moon" tint="#8CA3C4" />}
+          onStart={() => setPhase('done')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'done')

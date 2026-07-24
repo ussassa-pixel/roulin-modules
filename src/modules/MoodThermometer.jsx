@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // ── 마음 온도 → 색 ────────────────────────────────────────────────
 // valence(불쾌 0 ↔ 좋음 100) · arousal(가라앉음 0 ↔ 들뜸 100)을
@@ -46,26 +47,12 @@ export default function MoodThermometer({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-amber-200/25 blur-3xl animate-drift" />
-          <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-[#E0A33E]/15 blur-3xl animate-drift" style={{ animationDelay: '5s' }} />
-        </div>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-6 relative z-10">
-          <div className="max-w-md w-full text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>지금 마음 온도</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray mb-12 leading-relaxed font-light">
-              맞히려 애쓰지 않아도 괜찮습니다.<br />
-              지금 느낌에 가까운 쪽으로 옮겨 봅니다.
-            </p>
-            <button
-              onClick={() => setPhase('running')}
-              className="w-full py-4 bg-navy text-white rounded-full text-[14px] tracking-wide hover:bg-[#0c1a2b] transition active:scale-[0.98]"
-            >
-              시작하기
-            </button>
-          </div>
-        </div>
+        <ModuleIntro
+          title="지금 마음 온도"
+          desc={'맞히려 애쓰지 않아도 괜찮습니다.\n지금 느낌에 가까운 쪽으로 옮겨 봅니다.'}
+          art={<Gem motif="drop" tint="#E0A33E" />}
+          onStart={() => setPhase('running')}
+        />
       </ModuleFrame>
     )
   }

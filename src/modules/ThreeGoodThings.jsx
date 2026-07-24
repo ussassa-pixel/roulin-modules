@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
+import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
 // speech: 회차마다 결이 다른 질문 — 같은 문장 반복은 기계적으로 들린다(피드백 2026-07-11)
@@ -55,21 +56,12 @@ export default function ThreeGoodThings({ onExit }) {
   if (phase === 'intro') {
     return (
       <ModuleFrame onExit={onExit}>
-        <div className="min-h-screen bg-cream flex flex-col items-center justify-center p-8">
-          <div className="w-full max-w-sm text-center animate-fade-up">
-            <p className="font-serif text-[28px] text-navy mb-3 leading-snug" style={{ fontWeight: 600 }}>오늘의 세 가지</p>
-            <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-            <p className="text-[14px] text-r-gray font-light mb-14 leading-relaxed">
-              하루를 돌아보며<br />좋았던 순간 세 가지를 적어 봅니다
-            </p>
-            <button
-              onClick={() => setPhase('writing')}
-              className="w-full py-4 bg-navy text-white rounded-full text-[14px] tracking-wide active:scale-[0.98] transition"
-            >
-              시작하기
-            </button>
-          </div>
-        </div>
+        <ModuleIntro
+          title="오늘의 세 가지"
+          desc={'하루를 돌아보며\n좋았던 순간 세 가지를 적어 봅니다'}
+          art={<Gem motif="star" tint="#E0A33E" />}
+          onStart={() => setPhase('writing')}
+        />
       </ModuleFrame>
     )
   }

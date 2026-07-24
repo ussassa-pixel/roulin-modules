@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import ModuleFrame from '../components/ModuleFrame'
 import EndRating from '../components/EndRating'
+import { ModuleIntro, Gem } from '../components/kit'
 
 // 걱정 나무 — CBT 걱정 관리(해결형 vs 비해결형) + 긴급/시간 축.
 // 걱정을 나뭇가지 끝에 매달고, ①바꿀 수 있나 ②지금 빨리 할 수 있나 로 분기해
@@ -25,15 +26,15 @@ export default function WorryTree({ onExit }) {
   )
 
   if (phase === 'intro')
-    return page(
-      <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="font-serif text-[28px] text-navy mb-3" style={{ fontWeight: 600 }}>걱정 나무</p>
-        <div className="w-8 h-px bg-amber/60 mx-auto mb-4" />
-        <p className="text-[14px] text-r-gray font-light mb-12 leading-relaxed">
-          걱정을 나무에 걸어두고,<br />어디에 둘지 함께 살펴볼게요.
-        </p>
-        <button onClick={() => setPhase('worry')} className="w-full py-4 bg-navy text-white rounded-full hover:bg-[#0c1a2b] transition">시작하기</button>
-      </div>
+    return (
+      <ModuleFrame onExit={onExit}>
+        <ModuleIntro
+          title="걱정 나무"
+          desc={'걱정을 나무에 걸어두고,\n어디에 둘지 함께 살펴볼게요.'}
+          art={<Gem motif="leaf" tint="#8BBF95" />}
+          onStart={() => setPhase('worry')}
+        />
+      </ModuleFrame>
     )
 
   if (phase === 'worry')

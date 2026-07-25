@@ -3,12 +3,25 @@ import { atlasPosition } from '../content/editorialVisuals'
 const assetBase = import.meta.env.BASE_URL === '/' ? '/care/app/' : import.meta.env.BASE_URL
 
 const ATLAS_BY_KIND = {
-  photo: `${assetBase}editorial/care-still-life-atlas.png`,
-  ink: `${assetBase}editorial/care-ink-atlas.png`,
+  photo: {
+    image: `${assetBase}editorial/care-still-life-atlas.png`,
+    columns: 4,
+    rows: 3,
+  },
+  ink: {
+    image: `${assetBase}editorial/care-ink-atlas.png`,
+    columns: 4,
+    rows: 3,
+  },
+  anger: {
+    image: `${assetBase}editorial/care-anger-atlas.png`,
+    columns: 2,
+    rows: 2,
+  },
 }
 
 export function EditorialArtwork({ kind, tile, label, className = '', testId = 'editorial-artwork' }) {
-  const image = ATLAS_BY_KIND[kind] ?? ATLAS_BY_KIND.ink
+  const atlas = ATLAS_BY_KIND[kind] ?? ATLAS_BY_KIND.ink
   const accessibility = label
     ? { role: 'img', 'aria-label': label }
     : { 'aria-hidden': 'true' }
@@ -20,9 +33,9 @@ export function EditorialArtwork({ kind, tile, label, className = '', testId = '
       data-testid={testId}
       className={`bg-white bg-no-repeat ${className}`}
       style={{
-        backgroundImage: `url("${image}")`,
-        backgroundPosition: atlasPosition(tile),
-        backgroundSize: '400% 300%',
+        backgroundImage: `url("${atlas.image}")`,
+        backgroundPosition: atlasPosition(tile, atlas.columns, atlas.rows),
+        backgroundSize: `${atlas.columns * 100}% ${atlas.rows * 100}%`,
       }}
     />
   )

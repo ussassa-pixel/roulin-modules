@@ -10,11 +10,20 @@ describe('EditorialArtwork', () => {
     expect(art.style.backgroundPosition).toBe('100% 0%')
   })
 
-  it('손그림 아틀라스 타일을 장식 이미지로 렌더한다', () => {
+  it('손그림 아틀라스를 장식 이미지로 렌더한다', () => {
     render(<EditorialArtwork kind="ink" tile={6} />)
 
     const art = screen.getByTestId('editorial-artwork')
     expect(art).toHaveAttribute('aria-hidden', 'true')
     expect(art.style.backgroundImage).toContain('/care/app/editorial/care-ink-atlas.png')
+  })
+
+  it('분노 모듈 전용 2×2 아틀라스를 정확히 자른다', () => {
+    render(<EditorialArtwork kind="anger" tile={3} />)
+
+    const art = screen.getByTestId('editorial-artwork')
+    expect(art.style.backgroundImage).toContain('/care/app/editorial/care-anger-atlas.png')
+    expect(art.style.backgroundSize).toBe('200% 200%')
+    expect(art.style.backgroundPosition).toBe('100% 100%')
   })
 })

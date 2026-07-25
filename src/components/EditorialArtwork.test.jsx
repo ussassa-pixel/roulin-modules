@@ -22,7 +22,7 @@ describe('EditorialArtwork', () => {
     render(<EditorialArtwork kind="anger" tile={3} />)
 
     const art = screen.getByTestId('editorial-artwork')
-    expect(art.style.backgroundImage).toContain('/care/app/editorial/care-anger-atlas.png')
+    expect(art.style.backgroundImage).toContain('/care/app/editorial/care-anger-atlas-v2.png')
     expect(art.style.backgroundSize).toBe('200% 200%')
     expect(art.style.backgroundPosition).toBe('100% 100%')
   })

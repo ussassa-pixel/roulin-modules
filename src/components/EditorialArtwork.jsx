@@ -14,7 +14,7 @@ const ATLAS_BY_KIND = {
     rows: 3,
   },
   anger: {
-    image: `${assetBase}editorial/care-anger-atlas.png`,
+    image: `${assetBase}editorial/care-anger-atlas-v2.png`,
     columns: 2,
     rows: 2,
   },

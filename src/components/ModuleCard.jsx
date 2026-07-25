@@ -1,17 +1,24 @@
-import { Gem } from '../components/kit'
 import { gemFor } from '../content/moduleGem'
+import { INK_TILE_BY_MOTIF } from '../content/editorialVisuals'
+import { EditorialArtwork } from './EditorialArtwork'
 
 // 가로 행의 세로 포스터 카드 — 젬(위) + 제목(아래). 탭하면 onPick(id).
 export function ModuleCard({ id, title, onPick }) {
-  const { motif, tint } = gemFor(id)
+  const { motif } = gemFor(id)
+  const tile = INK_TILE_BY_MOTIF[motif] ?? 0
   return (
     <button
       type="button"
       onClick={() => onPick(id)}
-      className="shrink-0 w-[118px] min-h-[44px] bg-white border border-line rounded-[14px] px-2.5 py-4 flex flex-col items-center gap-2.5 text-center transition hover:border-[#DCD5C4] active:scale-[0.98]"
+      className="shrink-0 w-[126px] min-h-[44px] bg-white border border-line rounded-[18px] p-2.5 pb-4 flex flex-col items-center gap-2.5 text-center transition hover:border-[#DCD5C4] active:scale-[0.98]"
       style={{ scrollSnapAlign: 'start' }}
     >
-      <Gem motif={motif} tint={tint} size={52} />
+      <EditorialArtwork
+        kind="ink"
+        tile={tile}
+        testId={`module-art-${id}`}
+        className="w-full aspect-[4/3] rounded-[13px]"
+      />
       <span className="text-[13px] text-navy leading-tight" style={{ fontWeight: 500 }}>{title}</span>
     </button>
   )

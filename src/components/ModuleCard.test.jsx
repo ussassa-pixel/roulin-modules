@@ -2,10 +2,10 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { ModuleCard } from './ModuleCard'
 
 describe('ModuleCard', () => {
-  it('제목과 젬(svg)을 렌더한다', () => {
-    const { container } = render(<ModuleCard id="mood" title="지금 마음 온도" onPick={() => {}} />)
+  it('제목과 손그림 모티프를 렌더한다', () => {
+    render(<ModuleCard id="mood" title="지금 마음 온도" onPick={() => {}} />)
     expect(screen.getByText('지금 마음 온도')).toBeInTheDocument()
-    expect(container.querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByTestId('module-art-mood')).toHaveAttribute('data-art-kind', 'ink')
   })
   it('클릭하면 onPick(id) 호출', () => {
     const onPick = vi.fn()

@@ -14,9 +14,44 @@ const ATLAS_BY_KIND = {
     rows: 3,
   },
   anger: {
-    image: `${assetBase}editorial/care-anger-atlas-v2.png`,
+    image: `${assetBase}editorial/care-anger-atlas-v3.png`,
     columns: 2,
     rows: 2,
+  },
+  'modules-calm': {
+    image: `${assetBase}editorial/care-modules-calm-v1.png`,
+    columns: 4,
+    rows: 4,
+  },
+  'modules-sort': {
+    image: `${assetBase}editorial/care-modules-sort-v1.png`,
+    columns: 4,
+    rows: 4,
+  },
+  'modules-life': {
+    image: `${assetBase}editorial/care-modules-life-v1.png`,
+    columns: 4,
+    rows: 4,
+  },
+  'modules-lift': {
+    image: `${assetBase}editorial/care-modules-lift-v1.png`,
+    columns: 4,
+    rows: 4,
+  },
+  'modules-focus': {
+    image: `${assetBase}editorial/care-modules-focus-v1.png`,
+    columns: 4,
+    rows: 4,
+  },
+  'modules-sleep': {
+    image: `${assetBase}editorial/care-modules-sleep-v1.png`,
+    columns: 4,
+    rows: 4,
+  },
+  'modules-fun': {
+    image: `${assetBase}editorial/care-modules-fun-v1.png`,
+    columns: 4,
+    rows: 4,
   },
 }
 

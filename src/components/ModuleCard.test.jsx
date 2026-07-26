@@ -1,12 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import { SECTIONS } from '../content/sections'
 import { ModuleCard } from './ModuleCard'
 
 describe('ModuleCard', () => {
-  it('제목과 손그림 모티프를 렌더한다', () => {
+  it('제목과 모듈 전용 그림을 렌더한다', () => {
     render(<ModuleCard id="mood" title="지금 마음 온도" onPick={() => {}} />)
 
     expect(screen.getByText('지금 마음 온도')).toBeInTheDocument()
-    expect(screen.getByTestId('module-art-mood')).toHaveAttribute('data-art-kind', 'ink')
+    expect(screen.getByTestId('module-art-mood')).toHaveAttribute('data-art-kind', 'modules-calm')
   })
 
   it('분노 돌봄 모듈은 의미에 맞는 전용 그림을 사용한다', () => {
@@ -21,6 +22,25 @@ describe('ModuleCard', () => {
 
     expect(platesArt).toHaveAttribute('data-art-kind', 'anger')
     expect(platesArt.style.backgroundPosition).toBe('100% 0%')
+  })
+
+  it('모든 돌봄 모듈에 서로 다른 그림을 배정한다', () => {
+    const moduleIds = SECTIONS.flatMap((section) => section.ids)
+
+    render(
+      <>
+        {moduleIds.map((id) => (
+          <ModuleCard key={id} id={id} title={id} onPick={() => {}} />
+        ))}
+      </>,
+    )
+
+    const artworkSignatures = moduleIds.map((id) => {
+      const artwork = screen.getByTestId(`module-art-${id}`)
+      return `${artwork.style.backgroundImage}|${artwork.style.backgroundPosition}`
+    })
+
+    expect(new Set(artworkSignatures)).toHaveLength(moduleIds.length)
   })
 
   it('클릭하면 onPick(id)를 호출한다', () => {

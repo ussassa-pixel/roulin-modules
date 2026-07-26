@@ -1,14 +1,9 @@
-import { gemFor } from '../content/moduleGem'
-import { ANGER_TILE_BY_MODULE, INK_TILE_BY_MOTIF } from '../content/editorialVisuals'
+import { moduleArtworkFor } from '../content/editorialVisuals'
 import { EditorialArtwork } from './EditorialArtwork'
 
 // 가로 행의 세로 포스터 카드 — 젬(위) + 제목(아래). 탭하면 onPick(id).
 export function ModuleCard({ id, title, onPick }) {
-  const { motif } = gemFor(id)
-  const angerTile = ANGER_TILE_BY_MODULE[id]
-  const hasAngerArtwork = Number.isInteger(angerTile)
-  const kind = hasAngerArtwork ? 'anger' : 'ink'
-  const tile = hasAngerArtwork ? angerTile : (INK_TILE_BY_MOTIF[motif] ?? 0)
+  const { kind, tile } = moduleArtworkFor(id)
   return (
     <button
       type="button"

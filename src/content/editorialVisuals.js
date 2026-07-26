@@ -1,3 +1,5 @@
+import { SECTIONS } from './sections'
+
 export const PHOTO_TILE_BY_SECTION = {
   calm: 0,
   sort: 9,
@@ -9,26 +11,20 @@ export const PHOTO_TILE_BY_SECTION = {
   fun: 7,
 }
 
-export const INK_TILE_BY_MOTIF = {
-  orb: 0,
-  heart: 1,
-  star: 2,
-  drop: 3,
-  moon: 4,
-  leaf: 5,
-  stone: 6,
-  spark: 2,
-  sprout: 8,
-  ring: 9,
-  wave: 3,
-  cloud: 11,
-}
+const MODULE_ART_BY_ID = Object.fromEntries(
+  SECTIONS.flatMap((section) => (
+    section.ids.map((id, tile) => [
+      id,
+      {
+        kind: section.key === 'anger' ? 'anger' : `modules-${section.key}`,
+        tile,
+      },
+    ])
+  )),
+)
 
-export const ANGER_TILE_BY_MODULE = {
-  smash: 0,
-  plates: 1,
-  cooldown: 2,
-  nameanger: 3,
+export function moduleArtworkFor(id) {
+  return MODULE_ART_BY_ID[id] ?? { kind: 'ink', tile: 0 }
 }
 
 export function atlasPosition(tile, columns = 4, rows = 3) {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SpeechProvider } from './context/SpeechContext'
 import RecommendationSheet from './components/RecommendationSheet'
 import CareTrail from './components/CareTrail'
@@ -7,6 +7,8 @@ import TimeSlotBanner from './components/TimeSlotBanner'
 import CheckIn from './components/CheckIn'
 import { CategoryRow } from './components/CategoryRow'
 import { logCare } from './lib/careLog'
+import { useReactions } from './lib/useReactions'
+import { fetchPopularIds } from './lib/careApi'
 import { SECTIONS } from './content/sections'
 import { moduleIdFromCarePath, syncCareRoute } from './content/modulePaths'
 import PresentMoment from './modules/PresentMoment'
@@ -167,6 +169,7 @@ export default function App() {
   )
   const [pendingRec, setPendingRec] = useState(null)
   const [checkinOpen, setCheckinOpen] = useState(false) // 경로 C "지금 어때요?"
+  const { likedIds, favoritedIds, favoriteOrder, toggle } = useReactions()
 
   if (ADMIN_VIEW === 'tts') return <TtsAdmin />
 
@@ -286,10 +289,20 @@ export default function App() {
           allModules={MODULES}
           onPick={(id) => { setPendingRec(null); openModule(id) }}
           onShowAll={() => setPendingRec(null)}
+          onToggleLike={(id, on) => toggle(id, { liked: on })}
+          onToggleFavorite={(id, on) => toggle(id, { favorited: on })}
+          liked={likedIds.has(pendingRec)}
+          favorited={favoritedIds.has(pendingRec)}
         />
       )}
       {activeModule === null && !checkinOpen && pendingRec === null && (
-        <Launcher onPick={openModule} onCheckIn={() => setCheckinOpen(true)} />
+        <Launcher
+          onPick={openModule}
+          onCheckIn={() => setCheckinOpen(true)}
+          favoritedIds={favoritedIds}
+          favoriteOrder={favoriteOrder}
+          onToggleFavorite={(id, on) => toggle(id, { favorited: on })}
+        />
       )}
     </SpeechProvider>
   )
@@ -305,7 +318,41 @@ const EMBEDDED = typeof window !== 'undefined' && window.self !== window.top
 // 37개를 한 줄로 쏟지 않도록 큰 카테고리 4장 → 눌러서 모듈 목록으로 들어가는 2단계 구조.
 // 정의는 src/content/sections.js — 머문 자국(CareTrail)의 카테고리 색과 한 몸.
 
-function Launcher({ onPick, onCheckIn }) {
+// 인기순은 표본이 이만큼은 돼야 보여준다. 두어 명이 누른 순서를 "많이 찾는"이라고
+// 부르면 사용자를 속이는 셈이라, 그 전에는 행 자체를 숨긴다.
+const MIN_POPULAR = 3
+
+function Launcher({ onPick, onCheckIn, favoritedIds, favoriteOrder = [], onToggleFavorite }) {
+  const [popularIds, setPopularIds] = useState([])
+
+  useEffect(() => {
+    let alive = true
+    fetchPopularIds(12).then((ids) => {
+      if (alive) setPopularIds(ids)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const knownIds = useMemo(() => new Set(MODULES.map((m) => m.id)), [])
+  const mineIds = favoriteOrder.filter((id) => knownIds.has(id))
+  const popular = popularIds.filter((id) => knownIds.has(id))
+
+  // 개인화 행 2종. 실제 섹션이 아니라 CategoryRow가 받는 형태로 만들어 넘긴다.
+  const personalRows = [
+    mineIds.length > 0 && {
+      key: 'mine',
+      title: '내가 담아둔 것',
+      ids: mineIds,
+    },
+    popular.length >= MIN_POPULAR && {
+      key: 'popular',
+      title: '많이 찾는 돌봄',
+      // 순위 숫자는 노출하지 않는다 — 순서만 쓴다.
+      ids: popular,
+    },
+  ].filter(Boolean)
 
   return (
     <div className="min-h-screen bg-cream">
@@ -357,11 +404,34 @@ function Launcher({ onPick, onCheckIn }) {
       {/* ── 머문 자국(돌봄 기록) — 하나씩 쌓인다 ── */}
       <CareTrail />
 
+      {/* ── 개인화 행 — 담아둔 것 · 많이 찾는 돌봄 (있을 때만) ── */}
+      {personalRows.length > 0 && (
+        <div className="max-w-md mx-auto pb-2">
+          {personalRows.map((s) => (
+            <CategoryRow
+              key={s.key}
+              section={s}
+              modules={MODULES}
+              onPick={onPick}
+              onToggleFavorite={onToggleFavorite}
+              favoritedIds={favoritedIds}
+            />
+          ))}
+        </div>
+      )}
+
       {/* ── 섹션별 가로 스크롤 행(넷플릭스식) ── */}
       <div className="max-w-md mx-auto pb-8">
         <p className="eyebrow px-6 mb-4">어떤 시간이 필요하세요?</p>
         {SECTIONS.map((s) => (
-          <CategoryRow key={s.key} section={s} modules={MODULES} onPick={onPick} />
+          <CategoryRow
+            key={s.key}
+            section={s}
+            modules={MODULES}
+            onPick={onPick}
+            onToggleFavorite={onToggleFavorite}
+            favoritedIds={favoritedIds}
+          />
         ))}
       </div>
 

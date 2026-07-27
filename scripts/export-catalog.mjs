@@ -17,6 +17,9 @@ const catalog = MODULES.map((m) => ({
   target_states: m.targetStates,
   safety_level: m.safetyLevel, // 'general' | 'caution' | 'crisis-bridge'
   duration_sec: m.durationSec,
+  // true인 모듈만 실는다(대부분 없는 필드라 전부 false로 채우면 노이즈).
+  // BE의 care_suggestion._module_allowed가 이 값을 읽어 프롬프트 후보에서 제외한다.
+  ...(m.noAutoSuggest ? { no_auto_suggest: true } : {}),
 }))
 
 const out = path.join(ROOT, 'care-module-catalog.json')

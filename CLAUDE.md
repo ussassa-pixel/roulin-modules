@@ -68,7 +68,7 @@ src/
     ModuleFrame.jsx    # 공통 프레임. props: { children, onExit, dark }. 좌상단 소리끄기/우상단 나가기
     EndRating.jsx      # 종료 평가. props: { onComplete }. 대부분 모듈 마지막 phase에서 호출
   context/SpeechContext.jsx   # 음성 안내(useSpeech: speak/isMuted/toggleMute)
-  modules/             # 모듈 22개 (아래)
+  modules/             # 모듈 60개 (아래)
   index.css            # 폰트 @font-face + :root 토큰 + 공통 유틸(.tag-pill .roulin-card .card-num 등)
 ```
 
@@ -77,14 +77,17 @@ src/
   `<ModuleFrame onExit={onExit}><EndRating onComplete={() => onExit()} /></ModuleFrame>`
 - App.jsx에 추가: import + `{activeModule === 'id' && <X onExit={exit} />}` + `MODULES` 배열에 카드 1줄
 
-### 모듈 37개
+### 모듈 60개 — 정본은 `src/content/sections.js`
+아래 분류는 개발 이력순이라 런처 섹션과 다르다. **어떤 모듈이 어디 있는지는
+`sections.js`(8개 섹션 60개)를, 태그·임상 필드는 `src/recommendation/registry.js`를 보라.**
+셋(sections / modulePaths / registry)은 registry의 로드 시 검증으로 1:1이 강제된다.
 호흡/감각/진정 (16): MoodThermometer, BreathingCircle, BalloonBreathing, FingerBreathing, PresentMoment, Grounding54321, SelfCompassion, SoundGarden, SandGarden, BubbleWrap, LeafFloating, DrinkingMeditation, ButterflyHug, WorryDump, ThreeGoodThings, StopCard
 생각정리·행동 (6): BrainDump, WorryTree, DecisionalBalance, Woop, ImplementationIntention, SmallestStep
 범주 공백 채우기 (5): RelationLens(관계·조망수용), SavoringMoment(음미·상향조절), ValueCompass(가치·ACT), DayClose(하루 닫기·야간 의례), BodyRelease(근이완, **연습형**: 산출물 없음, 타이머 가이드)
 보관 (1): MindVault(마음 금고, id `vault`) — **localStorage로 실제 보관**(가역성 실물화). 재방문 시 금고 확인(열어보기/그대로 두기/새로 담기). safetyLevel caution. 카피 가드: 트라우마 어휘·"없애기" 금지, 가역성 문구 필수, [열어보기]와 [그대로 두기] 시각적 동등.
 리추얼 (3): ComfortDraw(위로 뽑기, id `comfortdraw`, v4 ⑥) — 근거 미주장 순수 리추얼. 딥네이비+골드 프레임 카드 3장 중 택1, 3D 플립 공개. 다정 풀만(`src/content/comfortPool.json` DRAFT). **따끔 모드는 위기 L1+ 차단 게이트 배선 후에만** — 현재 미구현. / FortuneCookie(포춘 쿠키, id `fortune`) — 아침용 "오늘의 좋은 일" 한 줄(`src/content/fortuneCookies.json` DRAFT), 날짜 기반 결정적 선택이라 하루 동안 같은 조각. 가를 때 바삭 소리(Web Audio 합성). / LuckyCapsule(행운 캡슐, id `capsule`) — 뽑기 기계: 손잡이 돌리면 달그락→캡슐 낙하→열면 오늘의 징표(네잎클로버·별·깃털 등 8종 SVG)+한 줄(`src/content/luckyCharms.json` DRAFT). 소리 3종(드르륵·툭·뽁) 합성, isMuted 존중. **리추얼 3종은 EndRating 없음** — 기분 측정이 의례의 결을 깬다(사용자 피드백 2026-07-09).
-기분 상승 (2, v4.1 부록): MusicPick(노래 한 곡, id `music`) — ISO 원리(지금 기분에서 출발) 기반 곡 추천. **저작권 4규칙 코드리뷰 항목**: 재생 X·가사 X·앨범아트 X·곡명/아티스트+검색 링크아웃(유튜브뮤직/멜론/스포티파이)만. 곡 풀 `src/content/musicPool.json`(54곡, note는 전부 자체 문장). 저장 없음(세션 내 중복만 방지). / BodyWake(몸 깨우기, id `bodywake`) — 연습형·활성(상향), 90초 3동작(30초씩), 일시정지/건너뛰기 상시, 안전 카피 "불편한 동작은 건너뛰어도 돼요" 고정. **라우터 구분: 긴장→bodyrelease / 처짐→bodywake / 기분 전환→music.** uplift 2종도 EndRating 없음(music은 링크 이탈 흐름, bodywake는 settle이 체크인 대신).
-가벼워짐·아침 (4, 부록): MorningSong(오늘을 여는 한 곡, id `morningsong`) — music과 곡 풀·저작권 규칙 공유, 기분 선택 없이 바로 아침 시동 한 곡(`musicPool.json`의 `morning:true` 14곡, energy 5 제외). 야간 진입 시 카피 대체. / KindnessNote(오늘의 다정 배달, id `kindness`) — **능동 자기다정**(comfortdraw=수동 수신·compassion=심상과 구분): 내가 쓴 문장이 나에게 배달. 도움 문구 3개는 예시일 뿐(강요 X), 저장 토글 기본 off(localStorage). / SuccessStamp(작은 성공 도장, id `stamp`) — **즉시 자축**, 카피에 "하루" 금지·"방금/지금"만(dayclose=밤 정산과 구분). 쾅 도장 모션+툭 소리(isMuted 존중), 크기 비교 금지, 저장 토글 기본 off. / OneMinuteReset(1분 리셋, id `reset`) — 초미니 뽑기 컨테이너(`src/content/oneMinuteResets.json` 10개 DRAFT), 뽑기/목록 양쪽 진입, 60초 링 타이머(일시정지·건너뛰기 상시). **4종 모두 EndRating 없음.** 아침 슬롯(timeSlots.json day_start)에 morningsong·reset 우선 배치(스펙 §5).
+기분 상승 (2, v4.1 부록): MusicPick(지금의 소리, id `music`) — **2026-07-10 A안 개편으로 곡 추천을 폐기**하고 자체 앰비언트 사운드 딥링크로 대체됐다. 기분 4택(처짐/답답/곤두섬/허전) → `meditation.roulin.ai/sounds/play/<id>` 새 탭 이탈. ⚠️ `src/content/musicPool.json`(54곡)과 저작권 4규칙은 **더 이상 어디서도 import되지 않는 죽은 콘텐츠**다. / BodyWake(몸 깨우기, id `bodywake`) — 연습형·활성(상향), 90초 3동작(30초씩), 일시정지/건너뛰기 상시, 안전 카피 "불편한 동작은 건너뛰어도 돼요" 고정. **라우터 구분: 긴장→bodyrelease / 처짐→bodywake / 기분 전환→music.** uplift 2종도 EndRating 없음(music은 링크 이탈 흐름, bodywake는 settle이 체크인 대신).
+가벼워짐·아침 (4, 부록): MorningSong(오늘을 여는 소리, id `morningsong`) — music과 사운드 풀 공유(곡 아님), 기분 선택 없이 바로 아침 시동 한 트랙(`MORNING_SOUNDS`). 야간 진입 시 카피 대체. ⚠️ 현재 `MORNING_SOUNDS`가 `SOUNDS_BY_MOOD.처짐`과 **동일한 2트랙**이라 music과 실질 차이가 "기분 선택을 시키느냐"뿐이다(통합 검토 후보). / KindnessNote(오늘의 다정 배달, id `kindness`) — **능동 자기다정**(comfortdraw=수동 수신·compassion=심상과 구분): 내가 쓴 문장이 나에게 배달. 도움 문구 3개는 예시일 뿐(강요 X), 저장 토글 기본 off(localStorage). / SuccessStamp(작은 성공 도장, id `stamp`) — **즉시 자축**, 카피에 "하루" 금지·"방금/지금"만(dayclose=밤 정산과 구분). 쾅 도장 모션+툭 소리(isMuted 존중), 크기 비교 금지, 저장 토글 기본 off. / OneMinuteReset(1분 리셋, id `reset`) — 초미니 뽑기 컨테이너(`src/content/oneMinuteResets.json` 10개 DRAFT), 뽑기/목록 양쪽 진입, 60초 링 타이머(일시정지·건너뛰기 상시). **4종 모두 EndRating 없음.** 아침 슬롯(timeSlots.json day_start)에 morningsong·reset 우선 배치(스펙 §5).
 
 ### v4 즉시 착수분 (라우터/콘텐츠 — 런처에 배선됨)
 - **① 오늘의 행동 하나**: `src/content/dailyActions.json`(36개 DRAFT, "귀찮지만 하고 나면 나은" 어른 톤 — 유치함 금지) + `src/recommendation/dailyAction.js`(1일 1개·timeband·7일 재노출 금지·위기 L1+ 비노출·weather 조건·preferDomains 우선) + 런처 `DailyActionCard`. **개인화 계약**: 서비스 통합 시 1순위는 LLM이 그날의 대화에서 맞춤 행동을 생성, 이 풀은 폴백(dailyAction.js 헤더 참조).
@@ -100,12 +103,14 @@ src/
 - **검증:** 변경 후 `npm run build` + Playwright로 각 모듈 intro→EndRating 도달 & 콘솔 에러 0 확인하는 흐름을 써 왔다.
 
 ## 추천 레이어 (`src/recommendation/`) — 경로 C는 UI 연결됨
-- `registry.js` — 36개 모듈 메타데이터(`MODULES`, `BY_ID`). 런처 id와 1:1. **임상 필드(safetyLevel·contra·targetStates·durationSec)는 DRAFT — SW 확정 필요.**
+- `registry.js` — **60개** 모듈 메타데이터(`MODULES`, `BY_ID`) + 폐쇄 어휘(`NEED_TAGS` 12종·`THEME_TAGS`·`DOMAIN_TAGS`). 런처 id와 1:1이며 로드 시 검증으로 강제된다(2026-07-27 이전엔 41개에서 멈춰 19개 모듈이 추천에서 사라져 있었다). 태깅 2단 구조 = 넓은 용도 `need` / 좁은 용도 `themes` + `targetStates`. **`targetStates`는 컨시어지 LLM이 모듈을 고를 때 읽는 유일한 변별 필드**이므로 상황 문장으로 쓴다. **임상 필드(safetyLevel·contra·targetStates·durationSec)는 DRAFT — SW 확정 필요.**
 - `recommend.js` — 순수·결정적 코어: `safetyGate`(위기 L2+ → safety_connector), `isEligible`, `scoreModule`, `recommend(signal,{n,exclude})`. ④선택은 recommender 스펙 §2④: 최대 2개, 3+동점(모호)→1개, 2파전 동점은 다른 유형만 페어, 약한 매칭(3점 미만) 제외, 다른 유형(도구+연습) 우선. `extractStateSignal`(③ LLM)은 서비스 몫 스텁.
 - `checkin.js` + `components/CheckIn.jsx` — **경로 C "지금 어때요?" (recommender 1단계, 런처 히어로 CTA 연결됨)**: 상태 칩 9개+[둘러볼래요](문구 DRAFT, **가벼운 상태 칩 포함** — 심심해요·몸이 찌뿌둥해요, 힘든 표현만 있으면 진입 문턱이 높아진다는 사용자 피드백 2026-07-10) → 같은 엔진 통과 → 1~2 카드+[지금은 괜찮아요] 동등 노출. 체크인 어느 화면에서든 상단 "홈" 플로팅 버튼으로 런처 복귀. 도구형 쿨다운 `computeCooldownExcludes`(careLog 기반, N=3일 DRAFT, 연습형 제외). [둘러볼래요]→카테고리 브라우즈(진정/정리/행동/기분전환/아침). **"많이 힘들다면" 안전 화면(109·1577-0199)은 추천 엔진과 완전 분리, 칩 화면에 상시 노출** — 위기 표현은 칩에 넣지 않는다. LLM 0.
 - 파이프라인: [신호] → ①safetyGate → ②필터(금기·쿨다운·가용성) → ③스코어 → ④상위 1~2 → ⑤제시(+이유). 경로 A(대화, verbatim 인용)·B(시간대)는 같은 엔진에 신호만 다르게 — A는 서비스 통합 후.
 
 ## 다음 단계 (미구현)
-1. **SW 확정** — 27개 safetyLevel·contra·targetStates, `compass` 위기 게이트 조건, durationSec 실측.
+1. **SW 확정** — 60개 safetyLevel·contra·targetStates, `compass` 위기 게이트 조건, durationSec 실측.
+   특히 `docs/2026-07-27-module-tagging.md`의 **안전 등급 상향 후보 5건**(butterfly·smash·plates·clean·earclean)과
+   분노 코너의 카타르시스 역효과 논점이 임상 판단 대기 중이다.
 2. **③ 상태신호 추출 + ② 트리거** — 룰랭 서비스 런타임(대화·LLM)에서 `extractStateSignal` 구현, `recommend()` 호출로 연결.
 3. **제시 UI** — 종료 후 카드 1~2개(부드럽게). 모듈 코드는 안 건드림.

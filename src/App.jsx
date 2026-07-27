@@ -8,6 +8,7 @@ import CheckIn from './components/CheckIn'
 import { CategoryRow } from './components/CategoryRow'
 import { logCare } from './lib/careLog'
 import { SECTIONS } from './content/sections'
+import { moduleIdFromCarePath, syncCareRoute } from './content/modulePaths'
 import PresentMoment from './modules/PresentMoment'
 import StopCard from './modules/StopCard'
 import DrinkingMeditation from './modules/DrinkingMeditation'
@@ -73,7 +74,9 @@ import TtsAdmin from './admin/TtsAdmin'
 // 팀 내부 검수 페이지 (?admin=tts) — 유저 UI에는 진입점 없음
 const ADMIN_VIEW = new URLSearchParams(window.location.search).get('admin')
 // 챗 앱(대화·역할극 종료 후 케어 제안)이 모듈을 바로 여는 딥링크 — /care/app?module=stop
-const DEEP_LINK_MODULE = new URLSearchParams(window.location.search).get('module')
+const QUERY_DEEP_LINK_MODULE = new URLSearchParams(window.location.search).get('module')
+const DEEP_LINK_MODULE =
+  moduleIdFromCarePath(window.location.pathname) || QUERY_DEEP_LINK_MODULE
 
 // roulin.ai 모드카드와 같은 결: [번호] · 제목 · 설명("…할 때. …합니다.") · 작은 태그 pill
 const MODULES = [
@@ -167,6 +170,11 @@ export default function App() {
 
   if (ADMIN_VIEW === 'tts') return <TtsAdmin />
 
+  const openModule = (id) => {
+    setActiveModule(id)
+    syncCareRoute(id)
+  }
+
   const exit = () => {
     if (activeModule) {
       const m = MODULES.find((x) => x.id === activeModule)
@@ -174,6 +182,7 @@ export default function App() {
     }
     setPendingRec(activeModule)
     setActiveModule(null)
+    syncCareRoute(null)
   }
 
   // "홈" — 추천 시트를 거치지 않고 곧장 상위 메뉴(런처)로 복귀
@@ -185,6 +194,7 @@ export default function App() {
     setActiveModule(null)
     setPendingRec(null)
     setCheckinOpen(false)
+    syncCareRoute(null)
   }
 
   return (
@@ -265,7 +275,7 @@ export default function App() {
       {activeModule === null && checkinOpen && (
         <CheckIn
           modules={MODULES}
-          onPick={(id) => { setCheckinOpen(false); setActiveModule(id) }}
+          onPick={(id) => { setCheckinOpen(false); openModule(id) }}
           onClose={() => setCheckinOpen(false)}
         />
       )}
@@ -274,12 +284,12 @@ export default function App() {
         <RecommendationSheet
           completedModuleId={pendingRec}
           allModules={MODULES}
-          onPick={(id) => { setPendingRec(null); setActiveModule(id) }}
+          onPick={(id) => { setPendingRec(null); openModule(id) }}
           onShowAll={() => setPendingRec(null)}
         />
       )}
       {activeModule === null && !checkinOpen && pendingRec === null && (
-        <Launcher onPick={setActiveModule} onCheckIn={() => setCheckinOpen(true)} />
+        <Launcher onPick={openModule} onCheckIn={() => setCheckinOpen(true)} />
       )}
     </SpeechProvider>
   )

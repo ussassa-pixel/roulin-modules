@@ -118,6 +118,27 @@ BE `care_suggestion._module_allowed` — 프롬프트 후보에서도 빠진다)
 
 ## 5. 보류 — 별건 버그 (태깅과 무관, 미수정)
 
+- **⚠️ 음성 안내가 사실상 전부 죽어 있다(2026-07-28 발견, 최우선).**
+  `scripts/voice-lines.mjs`에 등록된 57개 문구 중 **음원이 있는 것이 0개**다.
+  `voiceManifest.json`의 59개 엔트리는 전부 **옛 문구**로, 문구를 고친 뒤
+  `node scripts/generate-voice.mjs`를 돌리지 않아 매니페스트가 현재 문구와 완전히 어긋났다.
+
+  재생 우선순위(① 정적 음원 → ② `/api/tts` → ③ 브라우저 TTS)에서 ①이 전부 미스,
+  로컬은 Vite가 `/api`를 서빙하지 않아 ②도 실패 → ③으로 떨어진다. 그런데 **iOS Safari는
+  사용자 제스처 직후가 아니면 `speechSynthesis`를 조용히 무시**한다. `tts.js`에 타임아웃
+  가드(글자수×250ms, 최소 3초)가 있어 **화면은 계속 진행되고 소리만 없다** — 그래서 첫
+  문장만 들리고 나머지는 조용한 것처럼 보인다(시뮬레이터에서 `몸 훑기`로 실측).
+
+  영향 모듈 10개(음성 안내를 쓰는 전부): STOP 6 · 풍선 호흡 1 · 나비 포옹 1 ·
+  한 잔의 시간 7 · 현재 순간 7 · 자기 다독임 5 · 오늘의 세 가지 5 ·
+  좋은 순간 머무르기 4 · 몸 풀어주기 9 · 몸 훑기 12.
+
+  특히 `몸 훑기`는 **눈을 감는 것이 전제**라 음성이 없으면 화면만 움직이는 2분이 된다.
+
+  고치는 법: `.env.local`에 `ELEVENLABS_API_KEY`를 채우고 `node scripts/generate-voice.mjs`
+  (변경분만 생성) → mp3 + 매니페스트 커밋 → 배포. Vercel에는 키가 sensitive라 `env pull`로
+  안 내려온다.
+
 - **`SoundGarden.jsx`가 `isMuted`를 참조하지 않는다** — 음소거해도 차임이 울린다.
   다른 Web Audio 모듈(ButterflyHug·BubbleWrap 등)은 존중한다.
 - **`CoolDown.jsx`에 일시정지·건너뛰기가 없다** — CLAUDE.md의 "타이머 모듈은 항상

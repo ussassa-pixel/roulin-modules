@@ -44,11 +44,12 @@ describe('isEligible — 안전·정책 게이트', () => {
   })
 
   // 자동 추천 제외 정책 — 안전 신호와 무관하게 항상 빠진다(런처 브라우즈 전용).
+  // 2026-07-28 기준 이 플래그를 쓰는 모듈은 없다(clean·earclean이 폐기됐다). 게이트는
+  // 남겨두므로 합성 모듈로 검증한다 — crisis-bridge와 같은 방식.
   it('noAutoSuggest 모듈은 신호가 아무리 맞아도 제외', () => {
-    expect(BY_ID.clean.noAutoSuggest).toBe(true)
-    expect(BY_ID.earclean.noAutoSuggest).toBe(true)
-    expect(isEligible(BY_ID.clean, sig({ dominantNeed: 'play' }))).toBe(false)
-    expect(isEligible(BY_ID.earclean, sig({ dominantNeed: 'play' }))).toBe(false)
+    expect(MODULES.some((m) => m.noAutoSuggest)).toBe(false)
+    const blocked = { ...BY_ID.squishtoy, noAutoSuggest: true }
+    expect(isEligible(blocked, sig({ dominantNeed: 'play' }))).toBe(false)
   })
 
   it('noAutoSuggest가 없는 재미 모듈은 그대로 추천된다', () => {
@@ -58,15 +59,12 @@ describe('isEligible — 안전·정책 게이트', () => {
 })
 
 describe('recommend — 후보 집합', () => {
-  it('play 신호에도 clean·earclean은 절대 후보에 없다', () => {
+  it('play 신호에는 재미 모듈이 나온다', () => {
     const res = recommend(
-      sig({ dominantNeed: 'play', themes: ['play', 'idle', 'oddly-satisfying'] }),
+      sig({ dominantNeed: 'play', themes: ['play', 'fidget', 'oddly-satisfying'] }),
       { n: 2 }
     )
-    const ids = res.candidates.map((c) => c.id)
-    expect(ids).not.toContain('clean')
-    expect(ids).not.toContain('earclean')
-    expect(ids.length).toBeGreaterThan(0) // 대신 다른 재미 모듈이 나와야 한다
+    expect(res.candidates.length).toBeGreaterThan(0)
   })
 
   it('위기 L2+는 추천 자체를 차단한다', () => {

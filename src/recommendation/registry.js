@@ -89,7 +89,7 @@ export const THEME_TAGS = [
   // 어휘에서 뺐다 — 소리 추천은 컨시어지의 소리 서비스가 맡는다.
   'audio',
   // 놀이·리추얼
-  'play', 'fidget', 'oddly-satisfying', 'idle', 'minigame', 'imagination',
+  'play', 'fidget', 'oddly-satisfying', 'imagination',
   'ritual', 'luck', 'gacha', 'comfort', 'passive-receive', 'once-a-day', 'deterministic',
   // 정리·오프로딩
   'checkin', 'affect-labeling', 'secondary-emotion', 'offload', 'sort', 'triage',
@@ -315,45 +315,45 @@ export const MODULES = [
 
   // ══ 잠이 안 올 때 (sleep) ═══════════════════════════════════
   { id: 'starcount', displayName: '별 세기', type: 'practice', need: ['sleep'], domainTags: ['self'], themes: ['night', 'sleep', 'attention', 'tactile', 'play'],
-    targetStates: ['누웠는데 잠이 안 와서 손이 심심하다', '머릿속을 단순한 반복으로 채우고 싶다', '누가 말 걸어오는 것도 지금은 부담스럽다'],
+    targetStates: ['자려고 누웠는데 잠이 안 온다', '잠은 안 오는데 생각만 많아진다'],
     safetyLevel: 'general', contra: [], durationSec: 180, hasEndRating: false },
   { id: 'winddown', displayName: '스르르', type: 'practice', need: ['sleep'], domainTags: ['self'], themes: ['night', 'sleep', 'audio', 'timer', 'passive'],
-    targetStates: ['아무것도 하기 싫고 그냥 누워 있고 싶다', '휴대폰을 손에서 못 놓겠다', '조용한 소리를 틀어 두고 잠들고 싶다', '눈은 감았는데 정신이 안 가라앉는다'],
+    targetStates: ['아무것도 하기 싫고 그냥 누워 있고 싶다', '잠들고 싶은데 폰을 못 놓겠다', '몸은 지쳤는데 잠이 안 온다'],
     safetyLevel: 'general', contra: ['헤드폰 고음량 장시간 노출(카피 가드 필요)'], durationSec: 600, hasEndRating: false },
   { id: 'bodyscan', displayName: '몸 훑기', type: 'practice', need: ['sleep', 'soothe'], domainTags: ['health', 'self'], themes: ['night', 'sleep', 'body', 'relaxation', 'guided-voice'],
-    targetStates: ['머리는 자고 싶은데 몸이 안 풀린다', '어깨·턱에 힘이 들어간 채 누워 있다', '혼자 하면 자꾸 딴생각으로 새어 나간다', '누워서 눈 감고 할 수 있는 게 필요하다'],
+    targetStates: ['생각이 너무 많아서 잠들기가 어렵다', '오늘 못 잘까봐 미리부터 걱정이 된다'],
     safetyLevel: 'general', contra: ['통증·불편 부위 강제 금지 — 현재 intro에 가드 카피 없음', '급성 해리·신체 트라우마 경향(SW확정필요)'], durationSec: 120, hasEndRating: false },
 
   // ══ 화가 날 때 (anger) ══════════════════════════════════════
   { id: 'smash', displayName: '터뜨리기', type: 'practice', need: ['discharge'], domainTags: ['self', 'general'], themes: ['anger', 'catharsis', 'high-arousal', 'tactile', 'sensory'],
-    targetStates: ['화가 치밀어 몸으로 뭐라도 하고 싶다', '한 번으로는 안 풀릴 것 같다', '대상이 특정되지 않은 답답한 분노다', '말로 정리할 상태가 아니다'],
+    targetStates: ['화가 치밀어 뭐라도 해야할 것 같다', '화를 참기가 어렵다', '너무 짜증이 난다'],
     safetyLevel: 'general', contra: ['crisis_L2+', '실제 대인 공격 충동·폭력 이력(SW확정필요)', '분노 반추 경향 시 반복 사용 제한(SW확정필요)', 'caution 상향 검토 — 카타르시스 가설 역효과(SW확정필요)'], durationSec: 120, hasEndRating: false },
   { id: 'plates', displayName: '접시 깨기', type: 'practice', need: ['discharge'], domainTags: ['self', 'general'], themes: ['anger', 'catharsis', 'high-arousal', 'ritual'],
-    targetStates: ['속에서 뭔가 세게 터져야 풀릴 것 같다', '잘게 푸는 것보다 한 번에 쏟아내고 싶다', '소리라도 시원하게 나야 후련할 것 같다'],
+    targetStates: ['속이 터질 것 같다', '소리 지르고 싶다', '화가 치밀어 오른다'],
     safetyLevel: 'general', contra: ['crisis_L2+', '실제 대인 공격 충동·폭력 이력(SW확정필요)', '가정폭력 노출·기물파손 트라우마(SW확정필요)', 'intro에 smash의 "누구를 해치는 게 아니라" 가드 카피가 없음 — 추가 권고', 'caution 상향 검토(SW확정필요)'], durationSec: 120, hasEndRating: false },
   { id: 'cooldown', displayName: '식히기', type: 'practice', need: ['soothe'], domainTags: ['self', 'health'], themes: ['breath', 'anger', 'downregulation', 'timer', 'extended-exhale'],
-    targetStates: ['화가 올라와 몸이 달아오른다', '실컷 쏟아냈는데도 몸이 아직 뜨겁다', '말하기 전에 일단 진정해야 한다', '심장이 뛰고 얼굴이 뜨겁다'],
+    targetStates: ['화가 너무 나는데 진정 좀 해야할 것 같다', '너무 열받는다', '가슴이 두근거린다'],
     safetyLevel: 'general', contra: ['과호흡 경향 시 호흡 조작 주의(SW확정필요)', '일시정지·건너뛰기가 없음 — 타이머 모듈 공통 원칙 위반, 코드 수정 권고'], durationSec: 60, hasEndRating: false },
   { id: 'nameanger', displayName: '화에 이름 붙이기', type: 'tool', need: ['organize'], domainTags: ['self', 'relationship'], themes: ['affect-labeling', 'anger', 'checkin', 'secondary-emotion', 'perspective'],
-    targetStates: ['화가 가시지 않고 계속 곱씹힌다', '왜 이렇게 화가 나는지 나도 모르겠다', '화 밑에 서운함·억울함이 있는 것 같다', '터뜨려도 안 풀리고 정리가 필요하다'],
+    targetStates: ['화가 가시지 않고 계속 곱씹힌다', '왜 이렇게 화가 나는지 나도 모르겠다'],
     safetyLevel: 'general', contra: ['crisis_L2+', '급성 갈등 직후 고조상태(SW 검토: caution)'], durationSec: 150, hasEndRating: false },
 
   // ══ 그냥 재밌는 것 (fun) ════════════════════════════════════
   { id: 'tinymission', displayName: '소소한 미션', type: 'practice', need: ['act', 'play'], domainTags: ['self', 'general'], themes: ['ritual', 'play', 'micro', 'activation'],
-    targetStates: ['뭐라도 하나 하고 나면 나을 것 같다', '뭘 할지 정하는 것부터 귀찮다', '몸이 굳은 채 자리에 붙어 있다'],
+    targetStates: ['뭐라도 하나 하고 나면 나을 것 같다', '뭘 할지 정하는 것부터 귀찮다', '뭐라도 기분이 나아지는게 있었으면 좋겠다'],
     safetyLevel: 'general', contra: [], durationSec: 60, hasEndRating: false },
   { id: 'whimsy', displayName: '오늘의 엉뚱 질문', type: 'practice', need: ['play'], domainTags: ['self'], themes: ['play', 'imagination', 'micro'],
-    targetStates: ['같은 생각만 맴돌아 화제를 바꾸고 싶다', '머리 안 쓰고 딴 세상에 잠깐 다녀오고 싶다', '쓸데없는 생각이나 하면서 시간을 보내고 싶다'],
+    targetStates: ['계속 곱씹게 된다', '이 생각 좀 그만하고 싶다', '여기서 좀 벗어나고 싶다'],
     safetyLevel: 'general', contra: ['풀에 자기연속성 자극 문항(미래의 나·어릴 적 나)이 섞여 있어 급성 비탄 시 예상보다 무겁게 걸릴 수 있음(SW확정필요)'], durationSec: 90, hasEndRating: false },
   { id: 'squishtoy', displayName: '말랑 토이', type: 'practice', need: ['play', 'soothe'], domainTags: ['self'], themes: ['sensory', 'tactile', 'play', 'fidget', 'oddly-satisfying', 'no-endpoint'],
-    targetStates: ['손이 심심해 뭔가 만지작거리고 싶다', '뭘 해도 부담스러워서 목표 없는 게 좋다', '대기·통화 중 손이 붕 뜬다'],
+    targetStates: ['심심하다', '공허하다', '마음이 무겁다'],
     safetyLevel: 'general', contra: [], durationSec: 120, hasEndRating: false },
-  { id: 'clean', displayName: '말끔 클리닝', type: 'practice', need: ['play'], domainTags: ['self'], themes: ['play', 'tactile', 'oddly-satisfying', 'idle', 'no-endpoint'],
-    targetStates: ['아무 생각 없이 손만 움직이는 심심풀이가 필요하다', '뭐라도 정리되는 걸 보면 마음이 좀 나아진다', '언제 끊어도 되는, 끝이 없는 걸 원한다'],
-    safetyLevel: 'general', contra: ['피부 뜯기(excoriation)·발모벽 경향 — 짜기 행동 리허설 소지, caution 상향 검토(SW확정필요)', '혐오 민감(고름·체액 묘사)'], durationSec: 120, hasEndRating: false, noAutoSuggest: true },
-  { id: 'earclean', displayName: '귀 청소', type: 'practice', need: ['play'], domainTags: ['self'], themes: ['play', 'oddly-satisfying', 'minigame', 'completion'],
-    targetStates: ['요즘 제대로 마무리한 게 하나도 없다', '뭐 하나라도 끝냈다는 느낌이 필요하다', '답답한 게 뚫리는 느낌이 필요하다'],
-    safetyLevel: 'general', contra: ['귀 후비기 습관·외이도염 병력 — caution 상향 검토(SW확정필요)', '혐오 민감'], durationSec: 150, hasEndRating: false, noAutoSuggest: true },
+  // clean(말끔 클리닝)·earclean(귀 청소) 폐기(2026-07-28).
+  // 둘 다 신체 표면에서 이물질을 짜내거나 파내는 연출이라 행동 리허설 소지가 있었다.
+  // 특히 피부 뜯기(excoriation)는 DSM-5에 등재된 강박관련장애이고, 사실적인 짜기 연출은
+  // 단서 노출에 가깝다. 자동 추천만 막는 것(noAutoSuggest)으로는 "심심해요"라고 말하는
+  // 그 습관을 가진 사용자를 막을 수 없어(놀이 가드는 기분이 가벼우면 통과한다) 폐기했다.
+  // 멍때리기 용도는 모래 정원·말랑 토이·소리 정원이 대신 받는다.
 ]
 
 export const BY_ID = Object.fromEntries(MODULES.map((m) => [m.id, m]))

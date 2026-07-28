@@ -53,8 +53,6 @@ const MODULE_SLUGS = {
   tinymission: 'tiny-mission',
   whimsy: 'whimsy',
   squishtoy: 'squish-toy',
-  clean: 'clean',
-  earclean: 'ear-clean',
 }
 
 const IDS_BY_SLUG = Object.fromEntries(

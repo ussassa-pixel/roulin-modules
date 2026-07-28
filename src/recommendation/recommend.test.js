@@ -73,14 +73,22 @@ describe('recommend — 후보 집합', () => {
     expect(recommend(sig({ crisisLevel: 'L2' })).blocked).toBe(true)
   })
 
-  it('still은 집중 전용 — 불안(soothe) 신호로는 안 걸린다', () => {
-    // 과각성 상태에 "손끝을 6px 이내로 유지"를 요구하면 실패가 반복된다(contra 참조).
-    expect(BY_ID.still.need).toEqual(['focus'])
-    const res = recommend(
-      sig({ acuteDistress: true, themes: ['breath', 'grounding', 'stabilize'] }),
-      { n: 2 }
-    )
-    expect(res.candidates.map((c) => c.id)).not.toContain('still')
+  // still의 need 이력: 2026-07-27 focus 단독으로 좁혔다가 07-28에 soothe를 다시 넣었다.
+  // 모듈의 자리를 다시 잡았기 때문 — 몸의 안절부절이 아니라 "머릿속이 복잡하고 이것저것
+  // 너무 많이 하려는" 사람에게 멈춤을 권하는 자리다.
+  //
+  // ⚠️ 급성 안절부절엔 여전히 부적합하지만 그건 contra에 적힌 임상 메모이고 **코드 게이트가
+  // 아니다**. 즉 acuteDistress 신호에서도 후보로 뜰 수 있다. 그걸 막아야 한다는 판단이
+  // 내려지면 recommend.js의 isEligible에 가드를 넣고 이 테스트를 뒤집을 것.
+  it('still은 머리가 복잡한 상황에서 추천 대상이다', () => {
+    expect(BY_ID.still.need).toEqual(['focus', 'soothe'])
+    expect(isEligible(BY_ID.still, sig({ themes: ['stillness'] }))).toBe(true)
+  })
+
+  it('still의 급성 안절부절 금기는 아직 코드로 막히지 않는다(문서상 메모)', () => {
+    expect(BY_ID.still.contra.join(' ')).toContain('안절부절 극심')
+    // 가드가 없다는 사실 자체를 고정 — 나중에 넣으면 이 테스트가 깨져 알려준다.
+    expect(isEligible(BY_ID.still, sig({ acuteDistress: true }))).toBe(true)
   })
 })
 

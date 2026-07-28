@@ -19,7 +19,7 @@ import { recommend } from './recommend.js'
 // ── 코너 직접 연결용 id (sections.js의 각 섹션과 동일) ──
 // 이 모듈들은 registry 임상 스코어 대상이 아니라 엔진을 거치지 않고 여기서 고른다.
 // (CHIPS가 이 값들을 참조하므로 반드시 CHIPS보다 먼저 선언한다 — TDZ 주의)
-const FOCUS_IDS = ['focuslaunch', 'grow', 'parking', 'follow', 'catch', 'order', 'memory', 'still', 'together', 'ambient', 'wave']
+const FOCUS_IDS = ['focuslaunch', 'grow', 'parking', 'follow', 'catch', 'order', 'memory', 'still', 'together']
 const ANGER_IDS = ['smash', 'plates', 'cooldown', 'nameanger']
 const SLEEP_IDS = ['starcount', 'winddown', 'bodyscan']
 
@@ -58,7 +58,7 @@ export const CHIPS = [
   },
   {
     key: 'hollow', label: '좀 허전해요',
-    // 'soundscape'는 집중 오디오(ambient·wave)까지 끌어와 허전함에 엉뚱한 답을 준다 — comfort 결로 한정.
+    // comfort 결로 한정 — 소리 계열 모듈은 전부 폐기됐고 소리 추천은 컨시어지가 맡는다.
     signal: { dominantNeed: 'savor', secondaryNeeds: ['soothe'], themes: ['comfort', 'passive-receive', 'selfkind'], crisisLevel: 'none' },
     reason: '마음이 좀 허전하다고 하셔서, 채워줄 만한 걸 골랐어요.',
   },
@@ -70,7 +70,8 @@ export const CHIPS = [
   },
   {
     key: 'stuffy', label: '답답해요',
-    signal: { dominantNeed: 'savor', secondaryNeeds: ['soothe'], themes: ['mood-shift', 'soundscape', 'breath'], crisisLevel: 'none' },
+    // 소리 계열 모듈 폐기로 'mood-shift'·'soundscape' 어휘가 사라졌다 — 호흡·촉각 결로 돌린다.
+    signal: { dominantNeed: 'soothe', themes: ['breath', 'tactile'], crisisLevel: 'none' },
     reason: '답답하다고 하셔서, 숨 트일 만한 걸 골랐어요.',
   },
   {

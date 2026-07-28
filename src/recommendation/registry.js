@@ -85,7 +85,9 @@ export const THEME_TAGS = [
   'grounding', 'five-senses', 'sensory', 'tactile', 'present', 'visual-anchor',
   'guided-voice', 'no-endpoint', 'free-drawing', 'repetitive-motor',
   // 소리
-  'audio', 'soundscape', 'binaural', 'masking', 'mood-shift',
+  // 소리 계열 모듈(music·morningsong·ambient·wave) 폐기로 soundscape·binaural·masking은
+  // 어휘에서 뺐다 — 소리 추천은 컨시어지의 소리 서비스가 맡는다.
+  'audio',
   // 놀이·리추얼
   'play', 'fidget', 'oddly-satisfying', 'idle', 'minigame', 'imagination',
   'ritual', 'luck', 'gacha', 'comfort', 'passive-receive', 'once-a-day', 'deterministic',
@@ -111,7 +113,7 @@ export const THEME_TAGS = [
   // 의미·관계
   'values', 'direction', 'perspective', 'need-clarity', 'conflict',
   // 구조 신호 (라우팅에 실제로 쓰이는 형태 축)
-  'micro', 'reset', 'break', 'no-input', 'deep-link-out', 'mixed-pool', 'user-choice',
+  'micro', 'reset', 'break', 'no-input', 'mixed-pool', 'user-choice',
 ]
 
 /**
@@ -216,10 +218,10 @@ export const MODULES = [
     targetStates: ['동료랑 있었던 일이 계속 마음에 걸려 며칠째 곱씹는다', '엄마한테 서운한데 내가 정확히 뭘 원하는 건지 모르겠다', '상대가 왜 그랬는지 이해가 안 되고 억울하기만 하다'],
     safetyLevel: 'general', contra: ['급성 갈등 직후 고조상태(SW 검토: caution)', '가해·학대·괴롭힘 관계 — 상대 관점 취하기가 자기비난으로 작동할 수 있음(SW확정필요)'], durationSec: 210, hasEndRating: true },
   { id: 'savoring', displayName: '좋은 순간 머무르기', type: 'tool', need: ['savor'], domainTags: ['self', 'general'], themes: ['savoring', 'uplift', 'sensory', 'present'],
-    targetStates: ['좋은 일이 있어도 그냥 스쳐 지나가고 남는 게 없다', '오늘 잠깐 괜찮았던 순간이 있었는데 벌써 흐릿하다', '나쁜 일만 또렷하고 좋았던 건 기억이 안 난다'],
+    targetStates: ['정신없이 지내다 보니 하루가 어떻게 갔는지 모르겠다', '안 좋은 일에만 자꾸 눈이 간다', '좋은 일이 있어도 그냥 스쳐 지나간다'],
     safetyLevel: 'general', contra: ['급성 비탄 직후(SW 검토: caution)', '무쾌감 강도 높을 때 — 떠올릴 순간 입력이 필수라 실패 경험이 됨(SW확정필요)'], durationSec: 180, hasEndRating: true },
   { id: 'compass', displayName: '나의 나침반', type: 'tool', need: ['meaning'], domainTags: ['self', 'general', 'work'], themes: ['values', 'act-therapy', 'direction', 'activation'],
-    targetStates: ['바쁘게만 살다 보니 내가 뭘 위해 이러고 있는지 모르겠다', '일은 굴러가는데 마음이 텅 빈 것 같다', '뭐가 중요한지 흐려져서 우선순위를 못 잡겠다'],
+    targetStates: ['바쁘게만 살다 보니 내가 뭘 위해 이러고 있는지 모르겠다', '일은 굴러가는데 마음이 텅 빈 것 같다'],
     safetyLevel: 'caution', contra: ['위기 L1+ 시 라우터 게이트 필수', '무쾌감·공허감 강도 높을 때 — 1·2단계에 건너뛰기가 없어 빈칸이 확증 경험이 됨(SW확정필요)'], durationSec: 150, hasEndRating: true },
   { id: 'dayclose', displayName: '하루 닫기', type: 'tool', need: ['close'], domainTags: ['self', 'work', 'general'], themes: ['transition', 'night', 'offload', 'closure', 'ritual'],
     targetStates: ['하루가 끝났는데 뭔가 안 끝난 것 같아 계속 붕 떠 있다', '누웠는데 오늘 못 한 일들이 계속 떠오른다', '퇴근했는데도 일 생각이 끊기지 않는다'],
@@ -228,74 +230,88 @@ export const MODULES = [
     targetStates: ['어깨랑 목이 종일 굳어 있는 게 느껴진다', '머리는 쉬려는데 몸이 계속 긴장돼 있다', '회의 끝나고 나면 턱이랑 어깨에 힘이 들어가 있다'],
     safetyLevel: 'general', contra: ['통증 부위 강제 금지(카피로 처리)', '급성 통증·부상 부위'], durationSec: 150, hasEndRating: true },
   { id: 'vault', displayName: '마음 금고', type: 'tool', need: ['organize', 'soothe'], domainTags: ['self', 'general', 'relationship'], themes: ['containment', 'intrusive', 'reversible', 'postpone'],
-    targetStates: ['그 일을 잊을 수도 없고 계속 붙들고 있기도 힘들다', '지금은 이걸 다룰 여력이 없는데 자꾸 떠오른다', '당장 해결이 안 되는 일이라 일단 어디 맡겨두고 싶다'],
+    targetStates: ['그 일을 잊을 수도 없고 계속 붙들고 있기도 힘들다', '지금은 이걸 다룰 여력이 없는데 자꾸 떠오른다'],
     safetyLevel: 'caution', contra: ['위기 L1+ 시 라우터 게이트 필수', '급성 해리 경향(SW확정필요)', '재진입 시 이전 보관물이 자동 노출됨(phase 초기값 check) — 재추천 타이밍 주의'], durationSec: 150, hasEndRating: true },
 
   // ══ 리추얼 · 기분 전환 (lift) ═══════════════════════════════
   { id: 'comfortdraw', displayName: '위로 뽑기', type: 'practice', need: ['soothe'], domainTags: ['self'], themes: ['ritual', 'comfort', 'selfkind', 'passive-receive', 'no-input'],
-    targetStates: ['뭐라고 말해야 할지도 모르겠고 그냥 누가 한마디 해줬으면 좋겠다', '글로 쓸 기운도 없다', '이유는 딱히 없는데 좀 기대고 싶다'],
+    targetStates: ['뭐라고 말해야 할지도 모르겠고 그냥 누가 한마디 해줬으면 좋겠다', '이유는 딱히 없는데 좀 기대고 싶다'],
     safetyLevel: 'general', contra: [], durationSec: 55, hasEndRating: false },
   { id: 'fortune', displayName: '포춘 쿠키', type: 'practice', need: ['savor'], domainTags: ['self'], themes: ['ritual', 'morning', 'anticipation', 'once-a-day', 'deterministic'],
-    targetStates: ['아침이 늘 밋밋하게 시작된다', '오늘 하루가 벌써 막막한데 뭔가 기대할 게 있으면 좋겠다', '하루하루가 구분 없이 흘러간다'],
+    targetStates: ['아침이 늘 밋밋하게 시작된다', '오늘 하루가 벌써 막막한데 뭔가 기대할 게 있으면 좋겠다'],
     safetyLevel: 'general', contra: ['날짜 기반 결정적 선택 — 하루 재추천 금지(두 번째 진입은 같은 문장이라 고장으로 보인다)'], durationSec: 40, hasEndRating: false },
   { id: 'capsule', displayName: '행운 캡슐', type: 'practice', need: ['soothe'], domainTags: ['self'], themes: ['ritual', 'luck', 'gacha', 'play', 'comfort', 'passive-receive'],
-    targetStates: ['딱히 할 말은 없는데 기분이 좀 나아지면 좋겠다', '위로는 받고 싶은데 진지한 건 부담스럽다', '가만히 읽기만 하는 건 심심하다'],
+    targetStates: ['딱히 할 말은 없는데 기분이 좀 나아지면 좋겠다', '위로는 받고 싶은데 진지한 건 부담스럽다'],
     safetyLevel: 'general', contra: [], durationSec: 70, hasEndRating: false },
-  { id: 'music', displayName: '지금의 소리', type: 'tool', need: ['soothe'], domainTags: ['self'], themes: ['soundscape', 'mood-shift', 'audio', 'deep-link-out'],
-    targetStates: ['말은 하기 싫고 그냥 뭐라도 틀어놓고 싶다', '신경이 곤두서 있어서 소리로 좀 덮고 싶다', '집이 너무 조용해서 혼자인 게 더 실감난다'],
-    safetyLevel: 'general', contra: ['앱 밖 새 탭으로 이탈 — 위기 흐름 중 비권장'], durationSec: 90, hasEndRating: false },
+  // music(지금의 소리)·morningsong(오늘을 여는 소리) 폐기(2026-07-28).
+  // 둘 다 기분/아침 선택 단계를 한 번 거쳐 소리 서비스(sounds/play/<id>)로 내보내는
+  // 래퍼였다. 컨시어지에는 이미 `sounds` 서비스 카드가 있고 LLM 서브피커가 대화 맥락으로
+  // 트랙을 고르므로, 같은 목적지로 가는 카드가 한 화면에 두 장 뜨는 중복이 실측됐다
+  // (발화 "뭐라도 틀어놓고 싶어요" → cards ['sounds','care'] 둘 다 소리 플레이어).
+  // 추천은 컨시어지의 소리 서비스로 일원화한다.
   { id: 'bodywake', displayName: '몸 깨우기', type: 'practice', need: ['energize'], domainTags: ['health', 'self'], themes: ['body', 'activation', 'uplift', 'timer', 'stretch'],
     targetStates: ['오후에 몸이 축 처져서 아무것도 못 하겠다', '졸린데 잘 수는 없는 상황이다', '종일 앉아만 있어서 몸이 굳었다'],
     safetyLevel: 'general', contra: ['불편 동작 강제 금지(카피로 처리)', '급성 통증·어지럼 — 목·어깨 회전 동작(SW확정필요)'], durationSec: 130, hasEndRating: false },
-  { id: 'morningsong', displayName: '오늘을 여는 소리', type: 'tool', need: ['savor'], domainTags: ['self'], themes: ['morning', 'anticipation', 'soundscape', 'deep-link-out', 'no-input'],
-    targetStates: ['일어났는데 하루를 시작할 마음이 안 잡힌다', '일어나긴 했는데 시동이 안 걸린다', '아침부터 고르는 것조차 귀찮다'],
-    safetyLevel: 'general', contra: ['앱 밖 새 탭으로 이탈'], durationSec: 55, hasEndRating: false },
   { id: 'kindness', displayName: '오늘의 다정 배달', type: 'tool', need: ['soothe'], domainTags: ['self'], themes: ['selfkind', 'self-compassion', 'active', 'self-authored', 'archive'],
-    targetStates: ['스스로한테 너무 모질게 굴었던 것 같다', '남한테는 잘 해주면서 나한테만 못 해준다', '오늘 나한테 해주고 싶은 말이 있는데 어디 적을 데가 없다'],
+    // 이 패턴을 스스로 아는 사람은 드물다 — 대화에서 룰랭이 알아차려 권하는 자리다.
+    // 그래서 상태문은 통찰("나한테만 모질다")이 아니라 사용자가 날것으로 가져오는 재료를 쓴다.
+    targetStates: ['다 내가 부족해서 그런 것 같다', '잘한 것도 있는데 자꾸 못한 것만 생각난다', '실수한 게 계속 마음에 걸린다'],
     safetyLevel: 'general', contra: ['심한 자기비난 급성기 — 문장 산출 실패가 재확인 경험이 될 수 있음(SW확정필요)'], durationSec: 80, hasEndRating: false },
   { id: 'stamp', displayName: '작은 성공 도장', type: 'tool', need: ['savor'], domainTags: ['self', 'work'], themes: ['celebration', 'completion', 'immediate', 'self-authored', 'archive'],
-    targetStates: ['방금 미루던 일 하나 끝냈는데 아무도 안 알아준다', '별거 아닌 것 같지만 스스로 인정해주고 싶다', '열심히 산 것 같은데 남는 게 없는 느낌이다'],
+    // kindness와 같은 이유로 날것 재료를 쓴다 — 자기 성취를 별거 아니게 넘기는 패턴을
+    // 스스로 아는 사람은 드물고, 컨시어지가 대화에서 알아차려 권한다. 즉시성("방금")도
+    // 완화했다(모듈 카피도 함께 완화 — SuccessStamp.jsx 헤더 참조).
+    targetStates: ['열심히 했는데 뿌듯하지가 않다', '이 정도는 당연히 해야 하는 거라고 생각한다', '잘한 걸 알아주는 사람이 없다'],
     safetyLevel: 'general', contra: ['"아무것도 해낸 게 없다" 상태 — 빈 입력이면 진행이 막혀 실패 경험(SW확정필요)'], durationSec: 55, hasEndRating: false },
   { id: 'reset', displayName: '1분 리셋', type: 'practice', need: ['soothe'], domainTags: ['self', 'work', 'health'], themes: ['micro', 'reset', 'break', 'mixed-pool', 'user-choice'],
-    targetStates: ['일하다 막혔는데 자리를 오래 뜰 수는 없다', '뭘 해야 할지 고르는 것조차 귀찮다', '딱 1분만 끊고 다시 하고 싶다', '거창한 걸 할 여유는 없다'],
+    targetStates: ['왠지 모르게 답답해지기 시작한다', '조금 꿀꿀하다', '딱 1분만 끊고 다시 하고 싶다'],
     safetyLevel: 'general', contra: [], durationSec: 85, hasEndRating: false },
 
   // ══ 집중이 안 될 때 (focus) ═════════════════════════════════
   { id: 'focuslaunch', displayName: '3·2·1 시작', type: 'tool', need: ['act', 'focus'], domainTags: ['work', 'self'], themes: ['activation', 'procrastination', 'ritual', 'focus', 'single-task'],
-    targetStates: ['해야 할 건 아는데 손이 안 움직인다', '자꾸 폰만 보게 된다', '시작만 하면 될 것 같은데 시작이 안 된다'],
+    targetStates: ['해야 할 건 아는데 손이 안 움직인다', '자꾸 시작을 못하고 미루고 있다', '시작만 하면 될 것 같은데 시작이 안 된다'],
     safetyLevel: 'general', contra: [], durationSec: 90, hasEndRating: false },
   { id: 'grow', displayName: '자라는 것', type: 'practice', need: ['focus'], domainTags: ['work', 'self'], themes: ['focus', 'timebox', 'timer', 'pomodoro'],
-    targetStates: ['시간을 정해두면 그동안은 집중할 수 있다', '조금만 버티면 될 것 같은데 자꾸 놓친다', '열심히 해도 한 게 없는 것 같다', '오래 앉아 있질 못한다'],
+    targetStates: ['뭔가 하려고 하는데 자꾸 다른 짓을 하게 된다', '오래 앉아 있질 못한다', '마감이 있는데 손에 안 잡힌다'],
     safetyLevel: 'general', contra: [], durationSec: 300, hasEndRating: false },
   { id: 'parking', displayName: '딴생각 주차장', type: 'tool', need: ['organize', 'focus'], domainTags: ['work', 'self'], themes: ['offload', 'intrusive', 'focus', 'sort', 'triage', 'handoff'],
-    targetStates: ['일하려는데 다른 할 일이 자꾸 떠오른다', '떠오른 걸 안 적으면 계속 신경 쓰인다', '할 일 같은데 진짜 급한 건지 모르겠다'],
+    targetStates: ['일하려는데 다른 할 일이 자꾸 떠오른다', '잡생각이 너무 많이 떠오른다', '이것저것 떠오르는게 너무 많아 일이 진행이 안된다'],
     safetyLevel: 'general', contra: [], durationSec: 180, hasEndRating: false },
-  { id: 'follow', displayName: '한 점 따라가기', type: 'practice', need: ['focus'], domainTags: ['self'], themes: ['attention', 'focus', 'sustained-attention', 'play'],
-    targetStates: ['1분도 한곳에 못 있겠다', '가만히 있으면 생각이 더 몰려온다', '생각 말고 감각에 붙들리고 싶다'],
+  // need에 soothe를 더했다(2026-07-28). 움직이는 점을 천천히 따라가는 모듈이라, 실제
+  // 자리는 "가만히 못 있는 사람"(그건 still)이 아니라 **머리가 복잡한 사람이 한 곳에
+  // 시선을 두고 멍해지는** 쪽이다. leaf와 갈리는 지점: 저쪽은 글로 적어서 흘려보내고,
+  // 이건 아무것도 안 쓰고 감각으로 흘려보낸다(쓸 기운이 없을 때).
+  { id: 'follow', displayName: '한 점 따라가기', type: 'practice', need: ['focus', 'soothe'], domainTags: ['self'], themes: ['attention', 'focus', 'sustained-attention', 'play'],
+    targetStates: ['머리가 복잡해서 아무것도 손에 안 잡힌다', '가만히 있으면 생각이 더 몰려온다', '머리를 좀 비우고 싶어'],
     safetyLevel: 'general', contra: [], durationSec: 70, hasEndRating: false },
   { id: 'catch', displayName: '딴짓 잡기', type: 'practice', need: ['focus'], domainTags: ['self', 'work'], themes: ['attention', 'focus', 'metacognition', 'breath'],
-    targetStates: ['집중하다 딴생각 든 걸 한참 뒤에야 알아챈다', '멍 때리다 시간이 다 간다', '딴생각이 드는 게 자책이 된다'],
+    targetStates: ['집중하려는데 다른 생각이 너무 많이 떠오른다', '딴생각이 계속 들어서 괴롭다', '딴생각이 드는 게 자책이 된다'],
     safetyLevel: 'general', contra: [], durationSec: 180, hasEndRating: false },
   { id: 'order', displayName: '순서대로', type: 'tool', need: ['focus'], domainTags: ['self', 'work'], themes: ['attention', 'focus', 'cognitive-warmup', 'play'],
-    targetStates: ['머리가 안 돌아가서 시동이 필요하다', '뭐부터 봐야 할지 눈이 안 잡힌다', '쉬운 것부터 손대야 시작이 된다'],
+    targetStates: ['집중하는 게 너무 힘들다', '집중력이 전보다 떨어진 것 같다', '머리가 안 돌아가서 시동이 필요하다'],
     safetyLevel: 'general', contra: ['수행 비교 민감·자기비판 고조 시 — 개인 최고기록이 표시됨(SW 검토: caution)'], durationSec: 90, hasEndRating: false },
   { id: 'memory', displayName: '집중력 카드', type: 'tool', need: ['focus'], domainTags: ['self'], themes: ['attention', 'focus', 'working-memory', 'play'],
-    targetStates: ['방금 뭐 하려고 했는지 자꾸 까먹는다', '머리가 텅 빈 것 같다', '말은 하기 싫고 조용히 뭔가에 몰두하고 싶다'],
+    targetStates: ['방금 뭐 하려고 했는지 자꾸 까먹는다', '머리를 좀 비우고 싶다', '머릿속이 복잡해서 괴롭다'],
     safetyLevel: 'general', contra: ['수행 비교 민감 시 — 개인 최고기록이 표시됨(SW 검토: caution)'], durationSec: 120, hasEndRating: false },
-  // need에서 soothe를 뺐다(2026-07-27): 불안·과각성 상태에 "손끝을 6px 이내로 유지"를
-  // 요구하면 되감기가 반복돼 실패 경험이 된다(contra 참조). 집중 코너 전용으로 좁힌다.
-  { id: 'still', displayName: '가만히', type: 'practice', need: ['focus'], domainTags: ['self', 'health'], themes: ['stillness', 'impulse', 'stabilize', 'grounding', 'tactile'],
-    targetStates: ['가만히 못 있고 계속 뭘 만지작거린다', '자꾸 폰을 집으려는 손을 멈추고 싶다', '몸이 들썩여서 앉아 있질 못한다'],
+  // need 이력: 2026-07-27에 soothe를 뺐다가(불안·과각성에 손끝 6px 고정을 요구하면 실패가
+  // 반복된다 — contra 참조) 2026-07-28에 다시 넣었다. 이 모듈이 놓이는 자리를 다시 잡았기
+  // 때문이다 — 몸의 안절부절(그건 뽁뽁이·모래 정원)이 아니라 **머릿속이 복잡하고 이것저것
+  // 너무 많이 하려는 사람에게 "잠깐 멈춰보라"고 권하는** 자리다. 급성 안절부절엔 여전히
+  // 부적합하고 그 근거는 contra에 남아 있다.
+  { id: 'still', displayName: '가만히', type: 'practice', need: ['focus', 'soothe'], domainTags: ['self', 'health'], themes: ['stillness', 'impulse', 'stabilize', 'grounding', 'tactile'],
+    targetStates: ['생각도 많고 할 것도 많아서 정신이 없다', '쉬어야 하는 걸 알면서 계속 뭘 하고 있다', '잠깐 멈추는 게 안 된다'],
     safetyLevel: 'general', contra: ['지속적 손끝 접촉 필요(손 통증·떨림 시 대안 안내)', '안절부절 극심 시 실패 반복 위험(SW확정필요)'], durationSec: 90, hasEndRating: false },
   { id: 'together', displayName: '같이 집중해요', type: 'practice', need: ['focus', 'connect'], domainTags: ['work', 'self'], themes: ['focus', 'timebox', 'body-doubling', 'companionship'],
-    targetStates: ['혼자 있으면 집중이 안 된다', '카페처럼 누가 옆에 있어야 일이 된다', '혼자 일하는 게 외롭다', '끝나는 시간을 정하는 것도 부담스럽다'],
+    // '혼자 일하는 게 외롭다'를 뺐다(2026-07-28) — 그건 집중이 아니라 외로움 호소이고,
+    // 금기가 "고립·외로움이 주 호소면 모듈이 아니라 대화·관계 라우팅 우선"이라고 경고하는
+    // 바로 그 사람을 부르는 문장이었다. 연출된 동석을 권하면 어긋난다.
+    targetStates: ['할 일이 많은데 집중이 하나도 안 된다', '누가 옆에서 좀 도와줬으면 좋겠다'],
     safetyLevel: 'general', contra: ['고립·외로움이 주 호소면 모듈이 아니라 대화·관계 라우팅 우선(SW확정필요)'], durationSec: 600, hasEndRating: false },
-  { id: 'ambient', displayName: '집중 소리', type: 'tool', need: ['focus', 'soothe'], domainTags: ['work', 'self'], themes: ['audio', 'sensory', 'focus', 'soundscape', 'masking', 'no-endpoint'],
-    targetStates: ['너무 조용하면 오히려 집중이 안 된다', '주변 소음이 거슬려서 덮고 싶다', '소리가 딱 맞아야 집중이 되는데 매번 아쉽다'],
-    safetyLevel: 'general', contra: ['청각과민·이명 시 볼륨 주의(SW확정필요)'], durationSec: 600, hasEndRating: false },
-  { id: 'wave', displayName: '집중 파동', type: 'practice', need: ['focus', 'soothe'], domainTags: ['work', 'self'], themes: ['audio', 'focus', 'timebox', 'binaural', 'soundscape'],
-    targetStates: ['앉아는 있는데 머리가 일에 안 붙는다', '시간을 정해두지 않으면 계속 겉돈다', '음악은 가사가 거슬려서 안 된다'],
-    safetyLevel: 'general', contra: ['효과 주장 금지 — 카피·태그 모두 유도 효과를 단정하지 않는다', '뇌전증·편두통 이력 시 주기 자극 주의(SW확정필요)'], durationSec: 600, hasEndRating: false },
+  // ambient(집중 소리)·wave(집중 파동) 폐기(2026-07-28).
+  // 집중 코너에서 오디오를 빼고 컨시어지의 소리 서비스로 일원화한다. 그 서비스는 이미
+  // 백색·핑크·브라운 노이즈와 자연음 6종을 갖고 있고(12트랙), LLM 서브피커가 대화 맥락으로
+  // 트랙을 골라 딥링크한다 — 믹서(ambient)나 15분 코스(wave)보다 적은 조작으로 같은 목적에
+  // 닿는다. music·morningsong 폐기와 같은 기준: "소리 서비스로 대체 가능한가".
 
   // ══ 잠이 안 올 때 (sleep) ═══════════════════════════════════
   { id: 'starcount', displayName: '별 세기', type: 'practice', need: ['sleep'], domainTags: ['self'], themes: ['night', 'sleep', 'attention', 'tactile', 'play'],

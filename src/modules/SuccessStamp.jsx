@@ -3,9 +3,13 @@ import ModuleFrame from '../components/ModuleFrame'
 import { ModuleIntro, Gem } from '../components/kit'
 import { useSpeech } from '../context/SpeechContext'
 
-// 작은 성공 도장 (부록 success_stamp) — 즉시 자축 리추얼. 근거 주장 없음(성취 측정 아님).
-// day_close와의 구분(카피로 지킬 것): 그건 하루 마감 회고(밤, 정산),
-// 이건 "방금/지금" 해낸 것을 그 자리에서 즉시 자축 — "하루"라는 말을 쓰지 않는다.
+// 작은 성공 도장 (부록 success_stamp) — 자축 리추얼. 근거 주장 없음(성취 측정 아님).
+// day_close와의 구분(카피로 지킬 것): 그건 하루 마감 회고(밤, 정산), 이건 해낸 것 하나를
+// 골라 도장 찍는 자축 — **"하루"라는 말은 여전히 쓰지 않는다.**
+//
+// 2026-07-28: "방금/지금" 강조를 뺐다. 자기 성취를 별거 아니게 넘기는 패턴은 스스로
+// 알아차리기 어렵고 컨시어지가 대화에서 읽어 권하는 자리인데, 그렇게 도착한 사람에게
+// "방금 해내셨네요"라고 인사하면 어긋난다(며칠·몇 달치를 돌아보고 온 경우).
 // 라벨·평가 금지: 크기 비교("이 정도면 큰 성공") 금지, 어떤 항목도 동등하게 도장.
 // 저장은 선택(도장 누적), 기본 off. EndRating 없음.
 const SAVE_KEY = 'roulin_success_stamps' // [{text, at}] 최근 60개
@@ -105,7 +109,7 @@ export default function SuccessStamp({ onExit }) {
       <ModuleFrame onExit={onExit}>
         <ModuleIntro
           title="작은 성공 도장"
-          desc={'방금, 뭔가 해내셨네요.\n도장 하나 찍고 갈까요?'}
+          desc={'뭔가 해내셨네요.\n도장 하나 찍고 갈까요?'}
           art={<Gem motif="star" tint="#E0A33E" />}
           cta="찍으러 갈게요"
           onStart={() => setPhase('what')}
@@ -144,7 +148,7 @@ export default function SuccessStamp({ onExit }) {
     const stamps = keep ? getStamps().slice().reverse() : []
     return page(
       <div className="max-w-md w-full text-center animate-fade-up">
-        <p className="eyebrow mb-8">지금, 해낸 것</p>
+        <p className="eyebrow mb-8">해낸 것</p>
 
         {/* 해낸 일 카드 + 쾅 찍히는 도장 */}
         <div className="relative mx-auto w-72 rounded-3xl px-8 pt-10 pb-14 mb-10"

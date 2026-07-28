@@ -6,7 +6,21 @@ const sig = (over = {}) => ({ dominantNeed: 'soothe', crisisLevel: 'none', ...ov
 
 describe('isEligible — 안전·정책 게이트', () => {
   it('crisis-bridge는 일반 추천에서 항상 제외', () => {
-    expect(isEligible(BY_ID.stop, sig())).toBe(false)
+    // 2026-07-28 기준 이 등급을 쓰는 모듈은 없다(stop이 general로 내려왔다).
+    // 게이트 코드는 남아 있으므로 합성 모듈로 검증한다.
+    expect(MODULES.some((m) => m.safetyLevel === 'crisis-bridge')).toBe(false)
+    expect(isEligible({ ...BY_ID.stop, safetyLevel: 'crisis-bridge' }, sig())).toBe(false)
+  })
+
+  // STOP은 원래 일상 충동 조절 스킬이다. 위기 차단은 상위 게이트(safetyGate / 컨시어지
+  // crisis 분기)가 별도로 하므로, crisis-bridge 등급은 위기가 아닌 사람만 막고 있었다.
+  it('STOP은 일상 충동 상황에서 추천 대상이다', () => {
+    expect(BY_ID.stop.safetyLevel).toBe('general')
+    expect(isEligible(BY_ID.stop, sig({ themes: ['impulse'] }))).toBe(true)
+  })
+
+  it('그래도 위기 신호가 오면 STOP도 추천 자체가 차단된다', () => {
+    expect(recommend(sig({ crisisLevel: 'L2', themes: ['impulse'] })).blocked).toBe(true)
   })
 
   it('caution 모듈은 위기 신호가 전혀 없을 때만', () => {

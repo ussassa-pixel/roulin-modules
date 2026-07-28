@@ -21,8 +21,11 @@
 //   ✅ 상태 — 사용자가 실제로 하는 말:  "앉아는 있는데 머리가 일에 안 붙는다"
 //   ❌ 해법 — 답을 이미 알아야 하는 말:  "집중해서 하나씩 끝내는 미니게임을 하고 싶다"
 //
-//   모듈마다 3~4문장을 쓰고, **최소 두 개는 상태문**으로 둔다. 해법문은 그것이 그 모듈의
-//   유일한 변별자일 때만(예: ambient의 "소리가 딱 맞아야" — wave와 구분되는 축) 남긴다.
+//   **변별력보다 상황 적합성이 우선이다**(PM 결정 2026-07-28). 옆 모듈과 갈라내려고
+//   억지스러운 문장을 만들지 말고, 그 상황에 놓인 사람이 할 법한 말을 쓴다. 비슷한
+//   모듈 둘 중 무엇이 뽑히든 사용자에게 맞으면 된다 — 문장이 어색한 쪽이 더 손해다.
+//
+//   개수는 고정이 아니다(코드 검증 없음). 그 모듈이 놓이는 상황이 둘이면 둘만 쓴다.
 //   트리거(발표·퇴근길)는 상태와 함께 쓸 때만 유효하다 — 트리거만 있으면 다른 계기로
 //   같은 상태에 온 사용자를 놓친다.
 //
@@ -140,63 +143,69 @@ export const MODULES = [
     targetStates: ['심장이 빨리 뛰고 숨이 얕다', '발표·면접 직전이라 몸이 굳는다', '머리가 과열돼서 일단 몇 분만 멈추고 싶다'],
     safetyLevel: 'general', contra: ['과호흡 병력·호흡기 질환 시 날숨 연장 주의(SW확정필요)'], durationSec: 180, hasEndRating: true },
   { id: 'balloon', displayName: '풍선 호흡', type: 'practice', need: ['soothe'], domainTags: ['self', 'health'], themes: ['breath', 'tactile', 'self-paced'],
-    targetStates: ['가만히 화면만 보고 있으면 딴생각이 든다', '손으로 뭐라도 하고 있어야 마음이 붙는다', '숨을 억지로 맞추려니 더 조여온다'],
+    targetStates: ['가만히 화면만 보고 있으면 딴생각이 든다', '가만히 있으면 오히려 더 불안해진다', '가슴이 답답하다'],
     safetyLevel: 'general', contra: [], durationSec: 90, hasEndRating: true },
   { id: 'finger', displayName: '손가락 호흡', type: 'practice', need: ['soothe'], domainTags: ['self', 'health'], themes: ['breath', 'visual-anchor', 'micro'],
-    targetStates: ['눈을 감으면 더 불안해서 뜬 채로 볼 게 필요하다', '아주 잠깐만 숨 고르고 바로 다시 가야 한다', '손을 쓸 수 없는 상황(회의 중·대중교통)에서 진정하고 싶다'],
+    targetStates: ['안절부절 초조하다', '얼른 진정할 수 있으면 좋겠다'],
     safetyLevel: 'general', contra: [], durationSec: 40, hasEndRating: true },
   { id: 'present', displayName: '현재 순간', type: 'practice', need: ['soothe'], domainTags: ['self'], themes: ['grounding', 'present', 'sensory', 'guided-voice'],
     targetStates: ['아까 있었던 일이 계속 머릿속에서 재생된다', '아직 오지도 않은 일 걱정으로 지금이 안 보인다', '눈앞의 일에 집중이 안 되고 붕 떠 있다'],
     safetyLevel: 'general', contra: [], durationSec: 60, hasEndRating: true },
   { id: 'grounding', displayName: '5-4-3-2-1', type: 'tool', need: ['soothe'], domainTags: ['self', 'health'], themes: ['grounding', 'five-senses', 'sensory', 'attention'],
-    targetStates: ['공황이 올라와서 여기가 어딘지 실감이 안 난다', '내 몸이 내 것 같지 않고 붕 떠 있다', '생각이 폭주해서 억지로라도 주의를 딴 데 묶어둬야 한다'],
+    targetStates: ['불안하면서 여기가 어딘지 실감이 안 난다', '내 몸이 내 것 같지 않고 붕 떠 있다', '숨이 잘 안 쉬어지고 두근거려서 너무 불안하다'],
     safetyLevel: 'general', contra: ['급성 공황 최고조 — 15회 타이핑이 실패 경험이 될 수 있음, 스킵 경로 없음(SW확정필요)'], durationSec: 165, hasEndRating: true },
   { id: 'compassion', displayName: '자기 다독임', type: 'practice', need: ['soothe'], domainTags: ['self'], themes: ['selfkind', 'self-compassion', 'self-touch'],
-    targetStates: ['실수한 자신을 계속 몰아세우고 있다', '남한테는 괜찮다고 하면서 나한테만 모질다', '위로가 필요한데 누구한테 말하긴 싫다'],
+    targetStates: ['실수한 자신을 계속 몰아세우고 있다', '남한테는 괜찮다고 하면서 나한테만 모질다', '과거 속상했던 일들을 곱씹으면서 힘들어한다'],
     safetyLevel: 'general', contra: ['급성 비탄 직후 자기연민 역류(backdraft) 가능(SW확정필요)'], durationSec: 60, hasEndRating: false },
   { id: 'sound', displayName: '소리 정원', type: 'practice', need: ['soothe', 'play'], domainTags: ['self'], themes: ['sensory', 'audio', 'play', 'no-endpoint'],
-    targetStates: ['말로 정리할 기운도 없고 아무 말도 하기 싫다', '글자를 읽거나 쓰는 것조차 부담스럽다', '너무 조용한데 뭔가 채워지면 좋겠다'],
+    targetStates: ['아무것도 하기 싫다', '가만히 있기는 싫은데 뭘 하기도 싫다', '생각하고 싶지 않다'],
     safetyLevel: 'general', contra: [], durationSec: 120, hasEndRating: false },
   { id: 'sand', displayName: '모래 정원', type: 'practice', need: ['soothe', 'play'], domainTags: ['self'], themes: ['sensory', 'tactile', 'play', 'no-endpoint', 'free-drawing'],
-    targetStates: ['가만히 있으면 안절부절못해서 손을 계속 움직이게 된다', '머릿속이 시끄러운데 생각을 정리할 마음은 없다', '아무 목적 없이 멍하게 있을 시간이 필요하다'],
+    targetStates: ['멍때리고 싶다', '머리가 복잡한데 정리할 기운은 없다'],
     safetyLevel: 'general', contra: [], durationSec: 150, hasEndRating: false },
   { id: 'bubble', displayName: '뽁뽁이', type: 'practice', need: ['soothe', 'play'], domainTags: ['self'], themes: ['sensory', 'tactile', 'play', 'repetitive-motor'],
-    targetStates: ['긴장돼서 다리를 떨거나 손톱을 뜯고 있다', '화가 남아 있는데 크게 터뜨릴 상황은 아니다', '끝날 때까지 붙잡고 있을 게 필요하다'],
+    targetStates: ['긴장돼서 다리를 떨거나 손톱을 뜯고 있다', '화가 남아 있는데 크게 터뜨릴 상황은 아니다', '속이 답답해서 뭐라도 하고 싶다'],
     safetyLevel: 'general', contra: [], durationSec: 120, hasEndRating: false },
   { id: 'leaf', displayName: '생각 흘려보내기', type: 'practice', need: ['soothe'], domainTags: ['self'], themes: ['defusion', 'letting-go', 'act-therapy', 'intrusive'],
     targetStates: ['같은 생각이 몇 시간째 머릿속을 맴돈다', '아까 한 말실수가 자꾸 되감기된다', '생각을 없애려 할수록 더 달라붙는다'],
     safetyLevel: 'general', contra: ['crisis_L2+'], durationSec: 120, hasEndRating: false },
   { id: 'drinking', displayName: '한 잔의 시간', type: 'practice', need: ['soothe', 'savor'], domainTags: ['self'], themes: ['present', 'sensory', 'savoring', 'ritual'],
-    targetStates: ['일하다 커피를 마시는데 마신 기억이 없다', '점심시간에 5분이라도 제대로 쉬고 싶다', '뭔가 해야 할 것 같은 조바심을 잠깐 끊고 싶다'],
+    targetStates: ['점심시간에 5분이라도 제대로 쉬고 싶다', '뭔가 해야 할 것 같은 조바심을 잠깐 끊고 싶다'],
     safetyLevel: 'general', contra: ['실제 음료가 손에 있어야 성립 — 이동 중·회의 중 추천 부적합', '섭식장애 병력(SW확정필요)'], durationSec: 120, hasEndRating: true },
   { id: 'butterfly', displayName: '나비 포옹', type: 'practice', need: ['soothe'], domainTags: ['self', 'health'], themes: ['stabilize', 'body', 'bilateral', 'self-touch'],
-    targetStates: ['울음이 터질 것 같은데 지금 울 수는 없다', '몸이 떨리고 진정이 안 된다', '안아줄 사람이 없어서 혼자 버티는 중이다'],
+    targetStates: ['울음이 터질 것 같은데 지금 울 수는 없다', '몸이 떨리고 진정이 안 된다'],
     safetyLevel: 'general', contra: ['양측성 자극(EMDR 파생) — 트라우마 기억 처리 맥락 단독 사용 시 각성 상승 가능, caution 상향 검토(SW확정필요)'], durationSec: 60, hasEndRating: true },
   { id: 'worry', displayName: '걱정 비우기', type: 'tool', need: ['organize', 'soothe'], domainTags: ['self', 'general'], themes: ['offload', 'worry', 'containment', 'night', 'sleep'],
-    targetStates: ['누웠는데 내일 걱정이 계속 떠올라 잠이 안 온다', '머릿속이 할 일과 걱정으로 꽉 차서 아무것도 못 하겠다', '지금 해결할 수 없는 걸 붙잡고 있다'],
+    targetStates: ['누웠는데 내일 걱정이 계속 떠올라 잠이 안 온다', '머릿속이 할 일과 걱정으로 꽉 차서 아무것도 못 하겠다', '생각을 멈추고 싶은데 안 멈춰진다'],
     safetyLevel: 'general', contra: ['crisis_L2+'], durationSec: 180, hasEndRating: false },
   { id: 'goodthings', displayName: '오늘의 세 가지', type: 'tool', need: ['savor', 'close'], domainTags: ['self'], themes: ['gratitude', 'reflect', 'night', 'transition', 'uplift'],
-    targetStates: ['오늘 하루 종일 안 좋았던 일만 기억난다', '자기 전에 하루를 좋게 닫고 싶다', '매일이 똑같고 의미 없게 느껴진다'],
+    targetStates: ['오늘 하루 종일 안 좋았던 일만 기억난다', '매일이 똑같고 의미 없게 느껴진다'],
     safetyLevel: 'general', contra: ['급성 비탄·심도 우울 — 3개 필수 입력이라 스킵 경로가 없음(SW확정필요)'], durationSec: 150, hasEndRating: false },
+  // safetyLevel을 crisis-bridge → general로 내렸다(2026-07-28). 이유: 위기 차단은 상위에서
+  // 이미 별도로 한다 — 컨시어지는 safety_flag=crisis면 cards=[]로 안전 문구만 내보내고,
+  // 모듈 앱 엔진은 crisisLevel L2+에서 safetyGate가 추천을 전면 차단한다. 그래서
+  // crisis-bridge 등급이 실제로 막고 있던 건 **위기가 아닌 사람들**뿐이었고, 정작 위기 흐름은
+  // 이 모듈을 부르는 배선이 없어 아무도 도달하지 못했다(런처에서 직접 고르는 것 외에).
+  // STOP(Stop–Take a breath–Observe–Proceed)은 원래 일상 충동 조절용 범용 스킬이다.
   { id: 'stop', displayName: 'STOP', type: 'practice', need: ['soothe'], domainTags: ['self'], themes: ['impulse', 'pause'],
-    targetStates: ['지금 문자를 보내면 후회할 걸 알면서 손이 간다', '당장 소리 지르거나 뛰쳐나갈 것 같다', '충동적으로 뭔가 저지르기 직전이다'],
-    safetyLevel: 'crisis-bridge', contra: [], durationSec: 45, hasEndRating: false },
+    targetStates: ['지금 문자를 보내면 후회할 걸 알면서 손이 간다', '욱해서 뭐라고 쏘아붙일 것 같다', '하지 말아야지 하면서 자꾸 손이 간다'],
+    safetyLevel: 'general', contra: ['자해·타해 맥락에서는 이 모듈이 아니라 safety_connector로 — 상위 위기 게이트가 처리하지만 근거를 남긴다(SW확정필요)'], durationSec: 45, hasEndRating: false },
 
   // ══ 생각 정리 · 행동 (sort) ═════════════════════════════════
   { id: 'braindump', displayName: '머릿속 비우기', type: 'tool', need: ['organize'], domainTags: ['general', 'work', 'self', 'family'], themes: ['offload', 'sort', 'life-domains', 'checkin'],
-    targetStates: ['할 일이랑 걱정이 뒤엉켜서 뭐부터 봐야 할지 모르겠다', '머리가 가득 차 있어서 아무것도 손에 안 잡힌다', '일·가족·돈이 한꺼번에 몰려와서 어디가 제일 무거운지 모르겠다'],
+    targetStates: ['할 일이랑 걱정이 뒤엉켜서 뭐부터 봐야 할지 모르겠다', '머리가 가득 차 있어서 아무것도 손에 안 잡힌다', '여러가지로 이슈가 너무 많아 어떻게 해야할지 모르겠다'],
     safetyLevel: 'general', contra: [], durationSec: 240, hasEndRating: true },
   { id: 'worrytree', displayName: '걱정 나무', type: 'tool', need: ['organize'], domainTags: ['self', 'general', 'work'], themes: ['worry', 'triage', 'control-appraisal', 'letting-go'],
-    targetStates: ['걱정은 계속되는데 내가 어떻게 할 수 있는 일인지 아닌지 모르겠다', '결과를 못 바꾸는 일을 며칠째 붙잡고 곱씹는다', '걱정마다 지금 해야 할지 나중이어도 되는지가 뒤섞여 있다'],
+    targetStates: ['걱정해봤자 소용없는 걸 알면서 계속 걱정한다', '며칠째 같은 걱정을 붙잡고 있다'],
     safetyLevel: 'general', contra: ['crisis_L2+'], durationSec: 150, hasEndRating: true },
   { id: 'balance', displayName: '결정 저울', type: 'tool', need: ['organize'], domainTags: ['self', 'work', 'relationship'], themes: ['decision', 'ambivalence', 'pros-cons'],
-    targetStates: ['퇴사할지 말지 몇 주째 결론이 안 난다', '하고 싶기도 하고 겁나기도 해서 마음이 계속 왔다 갔다 한다', '주변 말이 다 달라서 정작 내 마음에서 뭐가 더 무거운지를 모르겠다'],
+    targetStates: ['어떻게 해야할지 고민해도 결론이 안난다', '하고 싶기도 하고 겁나기도 해서 마음이 계속 왔다 갔다 한다', '내마음이 정확이 어느쪽인지 모르겠다'],
     safetyLevel: 'general', contra: ['crisis_L2+'], durationSec: 300, hasEndRating: true },
   { id: 'woop', displayName: 'WOOP', type: 'tool', need: ['act'], domainTags: ['self', 'work', 'health'], themes: ['goal', 'obstacle', 'plan', 'mental-contrasting', 'if-then'],
-    targetStates: ['운동 다시 하겠다고 몇 번을 마음먹었는데 매번 퇴근하면 무너진다', '하고 싶은 건 분명한데 늘 똑같은 지점에서 막힌다', '다짐만 하고 방해받는 순간에 어떻게 할지는 정해둔 적이 없다'],
+    targetStates: ['해야지 마음 먹었는데 매번 무너진다', '하고 싶은 건 분명한데 늘 똑같은 지점에서 막힌다', '결심할 땐 되는데 막상 그 순간이 오면 무너진다'],
     safetyLevel: 'general', contra: ['외부 요인(가난·괴롭힘·질병)이 실제 장벽일 때 "걸림돌은 내 안에서" 프레이밍이 자책으로 갈 수 있음(SW확정필요)'], durationSec: 210, hasEndRating: true },
   { id: 'intention', displayName: '실행 의도', type: 'tool', need: ['act'], domainTags: ['self', 'work', 'general'], themes: ['plan', 'procrastination', 'if-then', 'cue'],
-    targetStates: ['뭘 할지는 정했는데 언제 할지를 안 정해서 계속 밀린다', '"오늘 중에 해야지" 하다가 하루가 그냥 끝난다', '할 일 자체는 작은데 손이 안 간다'],
+    targetStates: ['뭘 할지는 정했는데 계속 밀린다', '"오늘 중에 해야지" 하다가 하루가 그냥 끝난다', '별일 아닌데 계속 못하고 있다'],
     safetyLevel: 'general', contra: [], durationSec: 90, hasEndRating: true },
   { id: 'smalleststep', displayName: '가장 작은 한 걸음', type: 'tool', need: ['act'], domainTags: ['self', 'work', 'health'], themes: ['activation', 'procrastination', 'tiny-step', 'overwhelm'],
     targetStates: ['일이 너무 커 보여서 손도 못 대고 있다', '뭐부터 해야 할지 몰라 며칠째 시작을 못 했다', '생각만 해도 지쳐서 계속 미룬다'],

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SpeechProvider } from './context/SpeechContext'
 import RecommendationSheet from './components/RecommendationSheet'
 import CareTrail from './components/CareTrail'
@@ -7,6 +7,8 @@ import TimeSlotBanner from './components/TimeSlotBanner'
 import CheckIn from './components/CheckIn'
 import { CategoryRow } from './components/CategoryRow'
 import { logCare } from './lib/careLog'
+import { useReactions } from './lib/useReactions'
+import { fetchPopularIds } from './lib/careApi'
 import { SECTIONS } from './content/sections'
 import { moduleIdFromCarePath, syncCareRoute } from './content/modulePaths'
 import PresentMoment from './modules/PresentMoment'
@@ -40,9 +42,7 @@ import MindVault from './modules/MindVault'
 import ComfortDraw from './modules/ComfortDraw'
 import FortuneCookie from './modules/FortuneCookie'
 import LuckyCapsule from './modules/LuckyCapsule'
-import MusicPick from './modules/MusicPick'
 import BodyWake from './modules/BodyWake'
-import MorningSong from './modules/MorningSong'
 import KindnessNote from './modules/KindnessNote'
 import SuccessStamp from './modules/SuccessStamp'
 import OneMinuteReset from './modules/OneMinuteReset'
@@ -55,8 +55,6 @@ import FocusOrder from './modules/FocusOrder'
 import FocusMemory from './modules/FocusMemory'
 import FocusStill from './modules/FocusStill'
 import FocusTogether from './modules/FocusTogether'
-import FocusSound from './modules/FocusSound'
-import FocusWave from './modules/FocusWave'
 import StarCount from './modules/StarCount'
 import WindDown from './modules/WindDown'
 import BodyScan from './modules/BodyScan'
@@ -67,8 +65,6 @@ import TinyMission from './modules/TinyMission'
 import Whimsy from './modules/Whimsy'
 import SquishToy from './modules/SquishToy'
 import PlateSmash from './modules/PlateSmash'
-import Clean from './modules/Clean'
-import EarClean from './modules/EarClean'
 import TtsAdmin from './admin/TtsAdmin'
 
 // 팀 내부 검수 페이지 (?admin=tts) — 유저 UI에는 진입점 없음
@@ -119,11 +115,9 @@ const MODULES = [
   { id: 'capsule',      title: '행운 캡슐',      tag: '리추얼', desc: '작은 기운이 필요할 때. 손잡이를 돌려 오늘의 징표를 뽑습니다.' },
 
   // ── 기분 상승 (v4.1 부록 — uplift 2종) ──
-  { id: 'music',        title: '지금의 소리',     tag: '전환',   desc: '기분을 살짝 바꾸고 싶을 때. 지금 마음에서 출발하는 소리를 골라드립니다.' },
   { id: 'bodywake',     title: '몸 깨우기',      tag: '활력',   desc: '몸이 처지고 늘어질 때. 90초, 세 동작으로 살짝 깨웁니다.' },
 
   // ── 가벼워짐·아침 계열 (부록 4종) ──
-  { id: 'morningsong',  title: '오늘을 여는 소리', tag: '아침', desc: '하루를 시작할 때. 아침에 어울리는 소리로 시동을 겁니다.' },
   { id: 'kindness',     title: '오늘의 다정 배달', tag: '다정', desc: '나에게 한마디 건네고 싶을 때. 내가 쓴 다정이 나에게 배달됩니다.' },
   { id: 'stamp',        title: '작은 성공 도장',  tag: '자축', desc: '방금 뭔가 해냈을 때. 그 자리에서 도장 하나, 쾅 찍습니다.' },
   { id: 'reset',        title: '1분 리셋',        tag: '리셋', desc: '잠깐 끊고 가고 싶을 때. 딱 1분짜리 하나를 뽑아 해봅니다.' },
@@ -138,8 +132,6 @@ const MODULES = [
   { id: 'memory',       title: '집중력 카드',     tag: '집중', desc: '기억이 자꾸 새어나갈 때. 뒤집어 같은 짝을 찾아 맞춥니다.' },
   { id: 'still',        title: '가만히',          tag: '집중', desc: '충동이 들썩일 때. 빛나는 점에 손끝을 얹고 가만히 머뭅니다.' },
   { id: 'together',     title: '같이 집중해요',   tag: '집중', desc: '혼자 집중이 버거울 때. 곁의 작은 친구와 함께 집중합니다.' },
-  { id: 'ambient',      title: '집중 소리',       tag: '집중', desc: '조용하면 더 산만할 때. 비·파도·바람을 섞어 배경음을 만듭니다.' },
-  { id: 'wave',         title: '집중 파동',       tag: '집중', desc: '인공 사운드가 천천히 바뀌며 몰입 분위기를 만드는 5·10·15분 코스.' },
 
   // ── 잠이 안 올 때 (신규 코너) ──
   { id: 'starcount',    title: '별 세기',         tag: '수면', desc: '잠이 오지 않는 밤에. 톡톡 눌러 밤하늘에 별을 세며 가라앉습니다.' },
@@ -156,8 +148,6 @@ const MODULES = [
   { id: 'tinymission',  title: '소소한 미션',     tag: '재미', desc: '기분을 살짝 바꾸고 싶을 때. 30초짜리 다정한 미션을 뽑습니다.' },
   { id: 'whimsy',       title: '오늘의 엉뚱 질문', tag: '재미', desc: '잠깐 딴 세상이 필요할 때. 정답 없는 공상 질문 하나를 엽니다.' },
   { id: 'squishtoy',    title: '말랑 토이',       tag: '재미', desc: '만지작거리고 싶을 때. 누르면 말랑 통 튀어오르는 감각 장난감.' },
-  { id: 'clean',        title: '말끔 클리닝',     tag: '재미', desc: '심심할 때. 오돌토돌·피지·털을 톡톡 정리하는 심심풀이.' },
-  { id: 'earclean',     title: '귀 청소',         tag: '재미', desc: '심심할 때. 내시경으로 도구를 바꿔 귀지를 하나씩 파냅니다.' },
 ]
 
 export default function App() {
@@ -167,6 +157,7 @@ export default function App() {
   )
   const [pendingRec, setPendingRec] = useState(null)
   const [checkinOpen, setCheckinOpen] = useState(false) // 경로 C "지금 어때요?"
+  const { likedIds, favoritedIds, favoriteOrder, toggle } = useReactions()
 
   if (ADMIN_VIEW === 'tts') return <TtsAdmin />
 
@@ -230,9 +221,7 @@ export default function App() {
       {activeModule === 'comfortdraw'  && <ComfortDraw onExit={exit} />}
       {activeModule === 'fortune'      && <FortuneCookie onExit={exit} />}
       {activeModule === 'capsule'      && <LuckyCapsule onExit={exit} />}
-      {activeModule === 'music'        && <MusicPick onExit={exit} />}
       {activeModule === 'bodywake'     && <BodyWake onExit={exit} />}
-      {activeModule === 'morningsong'  && <MorningSong onExit={exit} />}
       {activeModule === 'kindness'     && <KindnessNote onExit={exit} />}
       {activeModule === 'stamp'        && <SuccessStamp onExit={exit} />}
       {activeModule === 'reset'        && <OneMinuteReset onExit={exit} />}
@@ -245,8 +234,6 @@ export default function App() {
       {activeModule === 'memory'       && <FocusMemory onExit={exit} />}
       {activeModule === 'still'        && <FocusStill onExit={exit} />}
       {activeModule === 'together'     && <FocusTogether onExit={exit} />}
-      {activeModule === 'ambient'      && <FocusSound onExit={exit} />}
-      {activeModule === 'wave'         && <FocusWave onExit={exit} />}
       {activeModule === 'starcount'    && <StarCount onExit={exit} />}
       {activeModule === 'winddown'     && <WindDown onExit={exit} />}
       {activeModule === 'bodyscan'     && <BodyScan onExit={exit} />}
@@ -257,8 +244,6 @@ export default function App() {
       {activeModule === 'whimsy'       && <Whimsy onExit={exit} />}
       {activeModule === 'squishtoy'    && <SquishToy onExit={exit} />}
       {activeModule === 'plates'       && <PlateSmash onExit={exit} />}
-      {activeModule === 'clean'        && <Clean onExit={exit} />}
-      {activeModule === 'earclean'     && <EarClean onExit={exit} />}
 
       {/* 런처가 아닌 모든 화면(모듈·지금어때요·추천 시트)에서 곧장 상위 메뉴로 */}
       {!(activeModule === null && !checkinOpen && pendingRec === null) && (
@@ -286,10 +271,20 @@ export default function App() {
           allModules={MODULES}
           onPick={(id) => { setPendingRec(null); openModule(id) }}
           onShowAll={() => setPendingRec(null)}
+          onToggleLike={(id, on) => toggle(id, { liked: on })}
+          onToggleFavorite={(id, on) => toggle(id, { favorited: on })}
+          liked={likedIds.has(pendingRec)}
+          favorited={favoritedIds.has(pendingRec)}
         />
       )}
       {activeModule === null && !checkinOpen && pendingRec === null && (
-        <Launcher onPick={openModule} onCheckIn={() => setCheckinOpen(true)} />
+        <Launcher
+          onPick={openModule}
+          onCheckIn={() => setCheckinOpen(true)}
+          favoritedIds={favoritedIds}
+          favoriteOrder={favoriteOrder}
+          onToggleFavorite={(id, on) => toggle(id, { favorited: on })}
+        />
       )}
     </SpeechProvider>
   )
@@ -305,7 +300,41 @@ const EMBEDDED = typeof window !== 'undefined' && window.self !== window.top
 // 37개를 한 줄로 쏟지 않도록 큰 카테고리 4장 → 눌러서 모듈 목록으로 들어가는 2단계 구조.
 // 정의는 src/content/sections.js — 머문 자국(CareTrail)의 카테고리 색과 한 몸.
 
-function Launcher({ onPick, onCheckIn }) {
+// 인기순은 표본이 이만큼은 돼야 보여준다. 두어 명이 누른 순서를 "많이 찾는"이라고
+// 부르면 사용자를 속이는 셈이라, 그 전에는 행 자체를 숨긴다.
+const MIN_POPULAR = 3
+
+function Launcher({ onPick, onCheckIn, favoritedIds, favoriteOrder = [], onToggleFavorite }) {
+  const [popularIds, setPopularIds] = useState([])
+
+  useEffect(() => {
+    let alive = true
+    fetchPopularIds(12).then((ids) => {
+      if (alive) setPopularIds(ids)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const knownIds = useMemo(() => new Set(MODULES.map((m) => m.id)), [])
+  const mineIds = favoriteOrder.filter((id) => knownIds.has(id))
+  const popular = popularIds.filter((id) => knownIds.has(id))
+
+  // 개인화 행 2종. 실제 섹션이 아니라 CategoryRow가 받는 형태로 만들어 넘긴다.
+  const personalRows = [
+    mineIds.length > 0 && {
+      key: 'mine',
+      title: '내가 담아둔 것',
+      ids: mineIds,
+    },
+    popular.length >= MIN_POPULAR && {
+      key: 'popular',
+      title: '많이 찾는 돌봄',
+      // 순위 숫자는 노출하지 않는다 — 순서만 쓴다.
+      ids: popular,
+    },
+  ].filter(Boolean)
 
   return (
     <div className="min-h-screen bg-cream">
@@ -357,11 +386,34 @@ function Launcher({ onPick, onCheckIn }) {
       {/* ── 머문 자국(돌봄 기록) — 하나씩 쌓인다 ── */}
       <CareTrail />
 
+      {/* ── 개인화 행 — 담아둔 것 · 많이 찾는 돌봄 (있을 때만) ── */}
+      {personalRows.length > 0 && (
+        <div className="max-w-md mx-auto pb-2">
+          {personalRows.map((s) => (
+            <CategoryRow
+              key={s.key}
+              section={s}
+              modules={MODULES}
+              onPick={onPick}
+              onToggleFavorite={onToggleFavorite}
+              favoritedIds={favoritedIds}
+            />
+          ))}
+        </div>
+      )}
+
       {/* ── 섹션별 가로 스크롤 행(넷플릭스식) ── */}
       <div className="max-w-md mx-auto pb-8">
         <p className="eyebrow px-6 mb-4">어떤 시간이 필요하세요?</p>
         {SECTIONS.map((s) => (
-          <CategoryRow key={s.key} section={s} modules={MODULES} onPick={onPick} />
+          <CategoryRow
+            key={s.key}
+            section={s}
+            modules={MODULES}
+            onPick={onPick}
+            onToggleFavorite={onToggleFavorite}
+            favoritedIds={favoritedIds}
+          />
         ))}
       </div>
 

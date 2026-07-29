@@ -19,8 +19,8 @@ import { recommend } from './recommend.js'
 // ── 코너 직접 연결용 id (sections.js의 각 섹션과 동일) ──
 // 이 모듈들은 registry 임상 스코어 대상이 아니라 엔진을 거치지 않고 여기서 고른다.
 // (CHIPS가 이 값들을 참조하므로 반드시 CHIPS보다 먼저 선언한다 — TDZ 주의)
-const FOCUS_IDS = ['focuslaunch', 'grow', 'parking', 'follow', 'catch', 'order', 'memory', 'still', 'together', 'ambient', 'wave']
-const ANGER_IDS = ['smash', 'cooldown', 'nameanger']
+const FOCUS_IDS = ['focuslaunch', 'grow', 'parking', 'follow', 'catch', 'order', 'memory', 'still', 'together']
+const ANGER_IDS = ['smash', 'plates', 'cooldown', 'nameanger']
 const SLEEP_IDS = ['starcount', 'winddown', 'bodyscan']
 
 // ── 상태 칩 (6~8개, 문구 확정 = 미결 §7 — DRAFT) ──
@@ -32,7 +32,8 @@ export const CHIPS = [
   {
     key: 'bored', label: '심심해요',
     // 놀이 결('play' 테마: 뽁뽁이·모래/소리 정원·행운 캡슐)만 — 'sensory'는 그라운딩(불안용)도 걸려서 제외
-    signal: { dominantNeed: 'savor', secondaryNeeds: ['soothe'], themes: ['luck', 'play'], crisisLevel: 'none' },
+    // need 'play'는 2026-07-27 신설. 이전엔 savor라 재미 코너 5종이 음미형 모듈에 계속 밀렸다.
+    signal: { dominantNeed: 'play', secondaryNeeds: ['soothe'], themes: ['play', 'fidget', 'oddly-satisfying', 'luck'], crisisLevel: 'none' },
     reason: '심심하다고 하셔서, 재미있는 걸 골라봤어요.',
   },
   {
@@ -57,17 +58,20 @@ export const CHIPS = [
   },
   {
     key: 'hollow', label: '좀 허전해요',
-    signal: { dominantNeed: 'savor', secondaryNeeds: ['soothe'], themes: ['music', 'comfort'], crisisLevel: 'none' },
+    // comfort 결로 한정 — 소리 계열 모듈은 전부 폐기됐고 소리 추천은 컨시어지가 맡는다.
+    signal: { dominantNeed: 'savor', secondaryNeeds: ['soothe'], themes: ['comfort', 'passive-receive', 'selfkind'], crisisLevel: 'none' },
     reason: '마음이 좀 허전하다고 하셔서, 채워줄 만한 걸 골랐어요.',
   },
   {
     key: 'down', label: '처져요',
-    signal: { dominantNeed: 'savor', themes: ['uplift', 'activation', 'music'], crisisLevel: 'none' },
+    // '처짐'은 몸을 깨우는 쪽(bodywake) — need 'energize'가 2026-07-27 신설되며 여기로 옮겼다.
+    signal: { dominantNeed: 'energize', secondaryNeeds: ['savor'], themes: ['uplift', 'activation', 'body'], crisisLevel: 'none' },
     reason: '좀 처진다고 하셔서, 이런 걸 준비했어요.',
   },
   {
     key: 'stuffy', label: '답답해요',
-    signal: { dominantNeed: 'savor', secondaryNeeds: ['soothe'], themes: ['mood-shift', 'music', 'breath'], crisisLevel: 'none' },
+    // 소리 계열 모듈 폐기로 'mood-shift'·'soundscape' 어휘가 사라졌다 — 호흡·촉각 결로 돌린다.
+    signal: { dominantNeed: 'soothe', themes: ['breath', 'tactile'], crisisLevel: 'none' },
     reason: '답답하다고 하셔서, 숨 트일 만한 걸 골랐어요.',
   },
   {
@@ -144,7 +148,8 @@ export function modulesForCategory(key) {
   const match = (m) => {
     if (m.safetyLevel === 'crisis-bridge') return false
     if (key === 'morning') return m.themes.includes('morning')
-    if (key === 'uplift') return m.need.includes('savor')
+    // 'energize'(활성)는 2026-07-27 신설 — bodywake가 savor에서 빠져나갔으므로 함께 잡아야 한다
+    if (key === 'uplift') return m.need.includes('savor') || m.need.includes('energize')
     return m.need.includes(key)
   }
   return MODULES.filter(match).map((m) => m.id)

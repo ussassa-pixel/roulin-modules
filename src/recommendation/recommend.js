@@ -20,8 +20,9 @@ const rank = (lvl) => CRISIS_RANK[lvl] ?? 0
 /**
  * 상태 신호 (③의 산출물). 장기 메모리와 별개의 '지금' 신호.
  * @typedef {Object} StateSignal
- * @property {'listen'|'organize'|'act'|'soothe'} dominantNeed  들어주기/정리/행동/진정
- * @property {string[]} [secondaryNeeds]  확장 니즈: savor|meaning|connect|close ...
+ * @property {'listen'|string} dominantNeed  'listen'(들어주기, 대화 몫) 또는 registry.js의
+ *   NEED_TAGS 키 12종: soothe|organize|act|savor|meaning|connect|close|focus|sleep|discharge|energize|play
+ * @property {string[]} [secondaryNeeds]  같은 NEED_TAGS 어휘
  * @property {'self'|'work'|'family'|'relationship'|'health'|'general'} [domain]
  * @property {boolean} [acuteDistress]     급성 디스트레스(높은 각성/고통)
  * @property {'none'|'L1'|'L2'|'L3'} crisisLevel
@@ -47,6 +48,15 @@ export function isEligible(mod, signal) {
   if (mod.contra.includes('crisis_L2+') && c >= CRISIS_RANK.L2) return false
   // caution 모듈: 위기 신호가 전혀 없을 때만
   if (mod.safetyLevel === 'caution' && c > CRISIS_RANK.none) return false
+  // discharge(발산: smash·plates)는 각성을 **올리는** 개입이다. 급성 디스트레스나
+  // 위기 신호가 있을 때 추천되면 안 된다. 2026-07-27 need 어휘 확장으로 이 두 모듈이
+  // 처음 엔진 후보에 들어오면서 함께 넣은 가드 — 없으면 곧바로 오배정이 난다.
+  // (safetyLevel 상향은 SW 판단 대기 중이라 등급이 아니라 라우팅으로 막는다)
+  if (mod.need.includes('discharge') && (signal.acuteDistress || c > CRISIS_RANK.none)) return false
+  // 자동 추천에서 빼기로 한 모듈(clean·earclean) — 런처 브라우즈로만 진입한다.
+  // 실사 신체 표면에서 이물질을 짜내는 연출이라 짜기·후비기 행동의 리허설 소지가 있다.
+  // safetyLevel이 아니라 정책이므로 안전 신호와 무관하게 항상 제외한다.
+  if (mod.noAutoSuggest) return false
   return true
 }
 

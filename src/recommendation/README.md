@@ -53,16 +53,21 @@ const res = recommend(signal, { n: 2, exclude: ['grounding'] /* 쿨다운 */ })
 - **⑥ comfort_draw / fortune** — 다정 풀 `content/comfortPool.json`(50개 DRAFT) + `modules/ComfortDraw.jsx`(id `comfortdraw`), 아침용 포춘 쿠키 `content/fortuneCookies.json`(36개 DRAFT) + `modules/FortuneCookie.jsx`(id `fortune`, 날짜 기반 결정적 — 하루 동안 같은 조각). **리추얼 2종은 EndRating 없음**(기분 측정이 의례의 결을 깸). **따끔 모드 미구현** — 위기 L1+ 차단 게이트 배선 후에만.
 - **②③(걱정 서랍·미래 편지)은 미구현** — 본체 DB(`module_outputs`)+스케줄링 선결(v4 §6), mind_vault와 인프라 공유 설계.
 
-## v4.1 부록 — 기분 상승(uplift) 2종 (구현됨)
-- **music_pick(id `music`)** — 기분 4분류(처짐/답답/곤두섬/허전) → ISO 원리로 곡 매칭. 풀 `content/musicPool.json`(54곡, 실재 확인 = 배포 전 검수 항목). **저작권 4규칙 준수**: 재생 X·가사 X·앨범아트 X·링크아웃만(코드리뷰 항목, MusicPick.jsx 헤더). 무저장 — 세션 내 중복만 방지.
-- **body_wake(id `bodywake`)** — 90초 3동작 활성 연습. bodyrelease와 정반대(하향 vs 상향) — 라우터 구분: 긴장→release / 처짐→wake / 전환→music (registry 주석 참조).
+## v4.1 부록 — 기분 상승(uplift) (구현됨)
+- **body_wake(id `bodywake`)** — 90초 3동작 활성 연습. bodyrelease와 정반대(하향 vs 상향) — 라우터 구분: 긴장→release / 처짐→wake.
 
-## 부록 — 가벼워짐·아침 계열 4종 (구현됨)
-겹침 배제가 설계 핵심(registry 주석 참조): morningsong=아침 시동(music은 기분 대응) / kindness=능동 발신(comfortdraw는 수동 수신) / stamp=방금·즉시(dayclose는 밤 정산) / reset=초경량 1분(정식 개입 아님).
-- **morning_song(id `morningsong`)** — musicPool의 `morning:true` 플래그(energy 3~4) 참조, 기분 선택 단계 없음. 저작권 4규칙 동일.
+> **폐기(2026-07-28): `music`(지금의 소리)·`morningsong`(오늘을 여는 소리).**
+> 둘 다 기분/아침 선택 단계를 거쳐 소리 서비스(`sounds/play/<id>`)로 내보내는 래퍼였고,
+> 컨시어지에 이미 `sounds` 서비스 카드가 있어 같은 목적지로 가는 카드가 한 화면에 두 장
+> 뜨는 중복이 실측됐다. 소리 추천은 컨시어지의 소리 서비스로 일원화한다.
+> 곡 추천·저작권 4규칙·`musicPool.json`(54곡)은 2026-07-10 A안 개편 때 이미 폐기됐고
+> 파일만 남아 있던 것을 이번에 함께 정리했다.
+
+## 부록 — 가벼워짐 계열 (구현됨)
+겹침 배제가 설계 핵심(registry 주석 참조): kindness=능동 발신(comfortdraw는 수동 수신) / stamp=방금·즉시(dayclose는 밤 정산) / reset=초경량 1분(정식 개입 아님).
 - **kindness_note(id `kindness`)** / **success_stamp(id `stamp`)** — 저장은 선택 토글(기본 off, localStorage). 저장 시 Chaon 경미 항목(스펙 §7).
 - **one_minute_reset(id `reset`)** — 풀 `content/oneMinuteResets.json`(10개, 15~20개 확장 = SW 감수). 뽑기/목록 양쪽 진입 + 60초 타이머.
-- 아침 슬롯(day_start) 매핑: morningsong·reset·fortune (+오늘의 행동).
+- 아침 슬롯(day_start) 매핑: reset·fortune (+오늘의 행동).
 
 ## SW 확정 필요 (미결)
 - 28개 safetyLevel·contra 최종 판단, 특히 `compass`의 위기 게이트 조건.

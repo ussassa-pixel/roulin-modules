@@ -1,6 +1,9 @@
 import { SECTIONS } from './sections'
 
 export const PHOTO_TILE_BY_SECTION = {
+  // 런처 최상단 개인화 행 2종(실제 섹션이 아니라 동적으로 만들어지는 행)
+  mine: 5,
+  popular: 8,
   calm: 0,
   sort: 9,
   life: 6,

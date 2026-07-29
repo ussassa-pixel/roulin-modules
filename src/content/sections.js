@@ -27,14 +27,14 @@ export const SECTIONS = [
     title: '리추얼 · 기분 전환',
     desc: '이유 없이 한마디가 필요하거나, 기분을 살짝 바꾸고 싶을 때.',
     color: { base: '#f6bd4e', edge: '#dd8a10' },
-    ids: ['comfortdraw', 'fortune', 'capsule', 'music', 'bodywake', 'morningsong', 'kindness', 'stamp', 'reset'],
+    ids: ['comfortdraw', 'fortune', 'capsule', 'bodywake', 'kindness', 'stamp', 'reset'],
   },
   {
     key: 'focus',
     title: '집중이 안 될 때',
     desc: '시작이 안 되거나 자꾸 흐트러질 때. 시동을 걸고 잡념을 비워 몰입해요.',
     color: { base: '#f4a0be', edge: '#e0518a' },
-    ids: ['focuslaunch', 'grow', 'parking', 'follow', 'catch', 'order', 'memory', 'still', 'together', 'ambient', 'wave'],
+    ids: ['focuslaunch', 'grow', 'parking', 'follow', 'catch', 'order', 'memory', 'still', 'together'],
   },
   {
     key: 'sleep',
@@ -55,7 +55,7 @@ export const SECTIONS = [
     title: '그냥 재밌는 것',
     desc: '별 이유 없이 기분을 바꾸고 싶을 때. 소소하고 엉뚱한 재미 한 스푼.',
     color: { base: '#3fd0d8', edge: '#0e9aa4' },
-    ids: ['tinymission', 'whimsy', 'squishtoy', 'clean', 'earclean'],
+    ids: ['tinymission', 'whimsy', 'squishtoy'],
   },
 ]
 

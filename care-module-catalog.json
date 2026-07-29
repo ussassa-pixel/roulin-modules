@@ -2,6 +2,21 @@
   "generated_from": "src/recommendation/registry.js",
   "modules": [
     {
+      "id": "mood",
+      "name": "지금 마음 온도",
+      "type": "tool",
+      "need": [
+        "organize"
+      ],
+      "target_states": [
+        "기분이 안 좋은 건 알겠는데 뭐라고 불러야 할지 모르겠다",
+        "누가 어떠냐고 물으면 대답이 안 나온다",
+        "답답한데 화인지 불안인지 구분이 안 된다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 90
+    },
+    {
       "id": "breathing",
       "name": "호흡 원",
       "type": "practice",
@@ -9,8 +24,9 @@
         "soothe"
       ],
       "target_states": [
-        "마음이 빠르게 달림",
-        "긴장·과각성"
+        "심장이 빨리 뛰고 숨이 얕다",
+        "발표·면접 직전이라 몸이 굳는다",
+        "머리가 과열돼서 일단 몇 분만 멈추고 싶다"
       ],
       "safety_level": "general",
       "duration_sec": 180
@@ -23,10 +39,12 @@
         "soothe"
       ],
       "target_states": [
-        "손에 잡히는 진정이 필요"
+        "가만히 화면만 보고 있으면 딴생각이 든다",
+        "가만히 있으면 오히려 더 불안해진다",
+        "가슴이 답답하다"
       ],
       "safety_level": "general",
-      "duration_sec": 120
+      "duration_sec": 90
     },
     {
       "id": "finger",
@@ -36,24 +54,11 @@
         "soothe"
       ],
       "target_states": [
-        "눈 둘 곳이 필요"
+        "안절부절 초조하다",
+        "얼른 진정할 수 있으면 좋겠다"
       ],
       "safety_level": "general",
-      "duration_sec": 100
-    },
-    {
-      "id": "grounding",
-      "name": "5-4-3-2-1",
-      "type": "tool",
-      "need": [
-        "soothe"
-      ],
-      "target_states": [
-        "머릿속이 붕 뜸",
-        "급성 불안·해리감"
-      ],
-      "safety_level": "general",
-      "duration_sec": 150
+      "duration_sec": 40
     },
     {
       "id": "present",
@@ -63,59 +68,55 @@
         "soothe"
       ],
       "target_states": [
-        "생각이 과거/미래로 흩어짐"
+        "아까 있었던 일이 계속 머릿속에서 재생된다",
+        "아직 오지도 않은 일 걱정으로 지금이 안 보인다",
+        "눈앞의 일에 집중이 안 되고 붕 떠 있다"
       ],
       "safety_level": "general",
-      "duration_sec": 90
+      "duration_sec": 60
     },
     {
-      "id": "drinking",
-      "name": "한 잔의 시간",
+      "id": "grounding",
+      "name": "5-4-3-2-1",
+      "type": "tool",
+      "need": [
+        "soothe"
+      ],
+      "target_states": [
+        "불안하면서 여기가 어딘지 실감이 안 난다",
+        "내 몸이 내 것 같지 않고 붕 떠 있다",
+        "숨이 잘 안 쉬어지고 두근거려서 너무 불안하다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 165
+    },
+    {
+      "id": "compassion",
+      "name": "자기 다독임",
       "type": "practice",
       "need": [
         "soothe"
       ],
       "target_states": [
-        "잠깐 멈추고 싶음"
+        "실수한 자신을 계속 몰아세우고 있다",
+        "남한테는 괜찮다고 하면서 나한테만 모질다",
+        "과거 속상했던 일들을 곱씹으면서 힘들어한다"
       ],
       "safety_level": "general",
-      "duration_sec": 120
-    },
-    {
-      "id": "butterfly",
-      "name": "나비 포옹",
-      "type": "practice",
-      "need": [
-        "soothe"
-      ],
-      "target_states": [
-        "마음이 떨리고 가라앉지 않음"
-      ],
-      "safety_level": "general",
-      "duration_sec": 90
-    },
-    {
-      "id": "bubble",
-      "name": "뽁뽁이",
-      "type": "practice",
-      "need": [
-        "soothe"
-      ],
-      "target_states": [
-        "안절부절못함"
-      ],
-      "safety_level": "general",
-      "duration_sec": 120
+      "duration_sec": 60
     },
     {
       "id": "sound",
       "name": "소리 정원",
       "type": "practice",
       "need": [
-        "soothe"
+        "soothe",
+        "play"
       ],
       "target_states": [
-        "말하고 싶지 않음"
+        "아무것도 하기 싫다",
+        "가만히 있기는 싫은데 뭘 하기도 싫다",
+        "생각하고 싶지 않다"
       ],
       "safety_level": "general",
       "duration_sec": 120
@@ -125,36 +126,28 @@
       "name": "모래 정원",
       "type": "practice",
       "need": [
-        "soothe"
+        "soothe",
+        "play"
       ],
       "target_states": [
-        "손을 움직이고 싶음"
+        "멍때리고 싶다",
+        "머리가 복잡한데 정리할 기운은 없다"
       ],
       "safety_level": "general",
-      "duration_sec": 120
+      "duration_sec": 150
     },
     {
-      "id": "bodyrelease",
-      "name": "몸 풀어주기",
+      "id": "bubble",
+      "name": "뽁뽁이",
       "type": "practice",
       "need": [
-        "soothe"
+        "soothe",
+        "play"
       ],
       "target_states": [
-        "신체 긴장·과각성"
-      ],
-      "safety_level": "general",
-      "duration_sec": 120
-    },
-    {
-      "id": "compassion",
-      "name": "자기 다독임",
-      "type": "tool",
-      "need": [
-        "soothe"
-      ],
-      "target_states": [
-        "스스로에게 모질어짐"
+        "긴장돼서 다리를 떨거나 손톱을 뜯고 있다",
+        "화가 남아 있는데 크게 터뜨릴 상황은 아니다",
+        "속이 답답해서 뭐라도 하고 싶다"
       ],
       "safety_level": "general",
       "duration_sec": 120
@@ -167,52 +160,41 @@
         "soothe"
       ],
       "target_states": [
-        "같은 생각이 맴돎",
-        "반추"
+        "같은 생각이 몇 시간째 머릿속을 맴돈다",
+        "아까 한 말실수가 자꾸 되감기된다",
+        "생각을 없애려 할수록 더 달라붙는다"
       ],
       "safety_level": "general",
       "duration_sec": 120
     },
     {
-      "id": "mood",
-      "name": "지금 마음 온도",
-      "type": "tool",
+      "id": "drinking",
+      "name": "한 잔의 시간",
+      "type": "practice",
       "need": [
-        "organize"
+        "soothe",
+        "savor"
       ],
       "target_states": [
-        "지금 상태가 흐릿함",
-        "감정 라벨 어려움"
+        "점심시간에 5분이라도 제대로 쉬고 싶다",
+        "뭔가 해야 할 것 같은 조바심을 잠깐 끊고 싶다"
       ],
       "safety_level": "general",
       "duration_sec": 120
     },
     {
-      "id": "braindump",
-      "name": "머릿속 비우기",
-      "type": "tool",
+      "id": "butterfly",
+      "name": "나비 포옹",
+      "type": "practice",
       "need": [
-        "organize"
+        "soothe"
       ],
       "target_states": [
-        "생각이 가득 차 무거움"
+        "울음이 터질 것 같은데 지금 울 수는 없다",
+        "몸이 떨리고 진정이 안 된다"
       ],
       "safety_level": "general",
-      "duration_sec": 180
-    },
-    {
-      "id": "worrytree",
-      "name": "걱정 나무",
-      "type": "tool",
-      "need": [
-        "organize"
-      ],
-      "target_states": [
-        "걱정이 뒤엉킴",
-        "통제 가능/불가능 뒤섞임"
-      ],
-      "safety_level": "general",
-      "duration_sec": 150
+      "duration_sec": 60
     },
     {
       "id": "worry",
@@ -223,11 +205,71 @@
         "soothe"
       ],
       "target_states": [
-        "자기 전 걱정 반추",
-        "잠이 안 옴"
+        "누웠는데 내일 걱정이 계속 떠올라 잠이 안 온다",
+        "머릿속이 할 일과 걱정으로 꽉 차서 아무것도 못 하겠다",
+        "생각을 멈추고 싶은데 안 멈춰진다"
       ],
       "safety_level": "general",
       "duration_sec": 180
+    },
+    {
+      "id": "goodthings",
+      "name": "오늘의 세 가지",
+      "type": "tool",
+      "need": [
+        "savor",
+        "close"
+      ],
+      "target_states": [
+        "오늘 하루 종일 안 좋았던 일만 기억난다",
+        "매일이 똑같고 의미 없게 느껴진다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 150
+    },
+    {
+      "id": "stop",
+      "name": "STOP",
+      "type": "practice",
+      "need": [
+        "soothe"
+      ],
+      "target_states": [
+        "지금 문자를 보내면 후회할 걸 알면서 손이 간다",
+        "욱해서 뭐라고 쏘아붙일 것 같다",
+        "하지 말아야지 하면서 자꾸 손이 간다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 45
+    },
+    {
+      "id": "braindump",
+      "name": "머릿속 비우기",
+      "type": "tool",
+      "need": [
+        "organize"
+      ],
+      "target_states": [
+        "할 일이랑 걱정이 뒤엉켜서 뭐부터 봐야 할지 모르겠다",
+        "머리가 가득 차 있어서 아무것도 손에 안 잡힌다",
+        "여러가지로 이슈가 너무 많아 어떻게 해야할지 모르겠다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 240
+    },
+    {
+      "id": "worrytree",
+      "name": "걱정 나무",
+      "type": "tool",
+      "need": [
+        "organize"
+      ],
+      "target_states": [
+        "걱정해봤자 소용없는 걸 알면서 계속 걱정한다",
+        "며칠째 같은 걱정을 붙잡고 있다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 150
     },
     {
       "id": "balance",
@@ -237,10 +279,27 @@
         "organize"
       ],
       "target_states": [
-        "할지 말지 양가감정"
+        "어떻게 해야할지 고민해도 결론이 안난다",
+        "하고 싶기도 하고 겁나기도 해서 마음이 계속 왔다 갔다 한다",
+        "내마음이 정확이 어느쪽인지 모르겠다"
       ],
       "safety_level": "general",
-      "duration_sec": 240
+      "duration_sec": 300
+    },
+    {
+      "id": "woop",
+      "name": "WOOP",
+      "type": "tool",
+      "need": [
+        "act"
+      ],
+      "target_states": [
+        "해야지 마음 먹었는데 매번 무너진다",
+        "하고 싶은 건 분명한데 늘 똑같은 지점에서 막힌다",
+        "결심할 땐 되는데 막상 그 순간이 오면 무너진다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 210
     },
     {
       "id": "intention",
@@ -250,8 +309,9 @@
         "act"
       ],
       "target_states": [
-        "결정은 섰으나 실행 못 함",
-        "미루기"
+        "뭘 할지는 정했는데 계속 밀린다",
+        "\"오늘 중에 해야지\" 하다가 하루가 그냥 끝난다",
+        "별일 아닌데 계속 못하고 있다"
       ],
       "safety_level": "general",
       "duration_sec": 90
@@ -264,63 +324,11 @@
         "act"
       ],
       "target_states": [
-        "막막해서 착수 못 함"
+        "일이 너무 커 보여서 손도 못 대고 있다",
+        "뭐부터 해야 할지 몰라 며칠째 시작을 못 했다",
+        "생각만 해도 지쳐서 계속 미룬다"
       ],
       "safety_level": "general",
-      "duration_sec": 90
-    },
-    {
-      "id": "woop",
-      "name": "WOOP",
-      "type": "tool",
-      "need": [
-        "act"
-      ],
-      "target_states": [
-        "소망은 있으나 걸림돌에 막힘"
-      ],
-      "safety_level": "general",
-      "duration_sec": 210
-    },
-    {
-      "id": "goodthings",
-      "name": "오늘의 세 가지",
-      "type": "tool",
-      "need": [
-        "savor"
-      ],
-      "target_states": [
-        "하루가 버겁게만 느껴짐"
-      ],
-      "safety_level": "general",
-      "duration_sec": 120
-    },
-    {
-      "id": "savoring",
-      "name": "좋은 순간 머무르기",
-      "type": "tool",
-      "need": [
-        "savor"
-      ],
-      "target_states": [
-        "무쾌감·부정 편향",
-        "좋은 순간을 흘려보냄"
-      ],
-      "safety_level": "general",
-      "duration_sec": 120
-    },
-    {
-      "id": "compass",
-      "name": "나의 나침반",
-      "type": "tool",
-      "need": [
-        "meaning"
-      ],
-      "target_states": [
-        "방향 상실·공허감",
-        "뭐가 중요했는지 흐려짐"
-      ],
-      "safety_level": "caution",
       "duration_sec": 120
     },
     {
@@ -332,10 +340,40 @@
         "organize"
       ],
       "target_states": [
-        "관계 갈등 반추",
-        "무엇을 원하는지 모름"
+        "동료랑 있었던 일이 계속 마음에 걸려 며칠째 곱씹는다",
+        "엄마한테 서운한데 내가 정확히 뭘 원하는 건지 모르겠다",
+        "상대가 왜 그랬는지 이해가 안 되고 억울하기만 하다"
       ],
       "safety_level": "general",
+      "duration_sec": 210
+    },
+    {
+      "id": "savoring",
+      "name": "좋은 순간 머무르기",
+      "type": "tool",
+      "need": [
+        "savor"
+      ],
+      "target_states": [
+        "정신없이 지내다 보니 하루가 어떻게 갔는지 모르겠다",
+        "안 좋은 일에만 자꾸 눈이 간다",
+        "좋은 일이 있어도 그냥 스쳐 지나간다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 180
+    },
+    {
+      "id": "compass",
+      "name": "나의 나침반",
+      "type": "tool",
+      "need": [
+        "meaning"
+      ],
+      "target_states": [
+        "바쁘게만 살다 보니 내가 뭘 위해 이러고 있는지 모르겠다",
+        "일은 굴러가는데 마음이 텅 빈 것 같다"
+      ],
+      "safety_level": "caution",
       "duration_sec": 150
     },
     {
@@ -346,7 +384,24 @@
         "close"
       ],
       "target_states": [
-        "하루 미종결·야간 반추"
+        "하루가 끝났는데 뭔가 안 끝난 것 같아 계속 붕 떠 있다",
+        "누웠는데 오늘 못 한 일들이 계속 떠오른다",
+        "퇴근했는데도 일 생각이 끊기지 않는다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 120
+    },
+    {
+      "id": "bodyrelease",
+      "name": "몸 풀어주기",
+      "type": "practice",
+      "need": [
+        "soothe"
+      ],
+      "target_states": [
+        "어깨랑 목이 종일 굳어 있는 게 느껴진다",
+        "머리는 쉬려는데 몸이 계속 긴장돼 있다",
+        "회의 끝나고 나면 턱이랑 어깨에 힘이 들어가 있다"
       ],
       "safety_level": "general",
       "duration_sec": 150
@@ -356,11 +411,12 @@
       "name": "마음 금고",
       "type": "tool",
       "need": [
-        "organize"
+        "organize",
+        "soothe"
       ],
       "target_states": [
-        "버리지도 놓지도 못함",
-        "침투적 반추"
+        "그 일을 잊을 수도 없고 계속 붙들고 있기도 힘들다",
+        "지금은 이걸 다룰 여력이 없는데 자꾸 떠오른다"
       ],
       "safety_level": "caution",
       "duration_sec": 150
@@ -373,11 +429,11 @@
         "soothe"
       ],
       "target_states": [
-        "이유 없이 한마디가 필요함",
-        "가볍게 기대고 싶음"
+        "뭐라고 말해야 할지도 모르겠고 그냥 누가 한마디 해줬으면 좋겠다",
+        "이유는 딱히 없는데 좀 기대고 싶다"
       ],
       "safety_level": "general",
-      "duration_sec": 60
+      "duration_sec": 55
     },
     {
       "id": "fortune",
@@ -387,83 +443,55 @@
         "savor"
       ],
       "target_states": [
-        "하루의 시작",
-        "가벼운 기대가 필요함"
+        "아침이 늘 밋밋하게 시작된다",
+        "오늘 하루가 벌써 막막한데 뭔가 기대할 게 있으면 좋겠다"
       ],
       "safety_level": "general",
-      "duration_sec": 45
+      "duration_sec": 40
     },
     {
       "id": "capsule",
       "name": "행운 캡슐",
       "type": "practice",
       "need": [
-        "savor",
         "soothe"
       ],
       "target_states": [
-        "작은 기운이 필요함",
-        "기분 전환이 필요함"
+        "딱히 할 말은 없는데 기분이 좀 나아지면 좋겠다",
+        "위로는 받고 싶은데 진지한 건 부담스럽다"
       ],
       "safety_level": "general",
-      "duration_sec": 60
-    },
-    {
-      "id": "music",
-      "name": "지금의 소리",
-      "type": "tool",
-      "need": [
-        "savor"
-      ],
-      "target_states": [
-        "기분 처짐",
-        "전환 필요"
-      ],
-      "safety_level": "general",
-      "duration_sec": 90
+      "duration_sec": 70
     },
     {
       "id": "bodywake",
       "name": "몸 깨우기",
       "type": "practice",
       "need": [
-        "savor"
+        "energize"
       ],
       "target_states": [
-        "무기력·처짐",
-        "몸이 늘어짐"
+        "오후에 몸이 축 처져서 아무것도 못 하겠다",
+        "졸린데 잘 수는 없는 상황이다",
+        "종일 앉아만 있어서 몸이 굳었다"
       ],
       "safety_level": "general",
-      "duration_sec": 100
-    },
-    {
-      "id": "morningsong",
-      "name": "오늘을 여는 소리",
-      "type": "tool",
-      "need": [
-        "savor"
-      ],
-      "target_states": [
-        "하루의 시작",
-        "아침 시동"
-      ],
-      "safety_level": "general",
-      "duration_sec": 60
+      "duration_sec": 130
     },
     {
       "id": "kindness",
       "name": "오늘의 다정 배달",
       "type": "tool",
       "need": [
-        "soothe",
-        "savor"
+        "soothe"
       ],
       "target_states": [
-        "스스로에게 모짊",
-        "다정이 필요함"
+        "다 내가 부족해서 그런 것 같다",
+        "잘한 것도 있는데 자꾸 못한 것만 생각난다",
+        "실수한 게 계속 마음에 걸린다"
       ],
       "safety_level": "general",
-      "duration_sec": 90
+      "duration_sec": 80
     },
     {
       "id": "stamp",
@@ -473,11 +501,12 @@
         "savor"
       ],
       "target_states": [
-        "방금 무언가 해냄",
-        "즉시 자축"
+        "열심히 했는데 뿌듯하지가 않다",
+        "이 정도는 당연히 해야 하는 거라고 생각한다",
+        "잘한 걸 알아주는 사람이 없다"
       ],
       "safety_level": "general",
-      "duration_sec": 45
+      "duration_sec": 55
     },
     {
       "id": "reset",
@@ -487,22 +516,25 @@
         "soothe"
       ],
       "target_states": [
-        "잠깐 끊고 싶음",
-        "1분 전환"
+        "왠지 모르게 답답해지기 시작한다",
+        "조금 꿀꿀하다",
+        "딱 1분만 끊고 다시 하고 싶다"
       ],
       "safety_level": "general",
-      "duration_sec": 60
+      "duration_sec": 85
     },
     {
       "id": "focuslaunch",
       "name": "3·2·1 시작",
       "type": "tool",
       "need": [
-        "act"
+        "act",
+        "focus"
       ],
       "target_states": [
-        "막상 시작이 안 됨",
-        "착수 마찰"
+        "해야 할 건 아는데 손이 안 움직인다",
+        "자꾸 시작을 못하고 미루고 있다",
+        "시작만 하면 될 것 같은데 시작이 안 된다"
       ],
       "safety_level": "general",
       "duration_sec": 90
@@ -512,11 +544,12 @@
       "name": "자라는 것",
       "type": "practice",
       "need": [
-        "act"
+        "focus"
       ],
       "target_states": [
-        "시간을 정해 집중하고 싶음",
-        "몰입 유지가 어려움"
+        "뭔가 하려고 하는데 자꾸 다른 짓을 하게 된다",
+        "오래 앉아 있질 못한다",
+        "마감이 있는데 손에 안 잡힌다"
       ],
       "safety_level": "general",
       "duration_sec": 300
@@ -526,40 +559,258 @@
       "name": "딴생각 주차장",
       "type": "tool",
       "need": [
-        "organize"
+        "organize",
+        "focus"
       ],
       "target_states": [
-        "집중 중 잡념이 자꾸 침투"
+        "일하려는데 다른 할 일이 자꾸 떠오른다",
+        "잡생각이 너무 많이 떠오른다",
+        "이것저것 떠오르는게 너무 많아 일이 진행이 안된다"
       ],
       "safety_level": "general",
-      "duration_sec": 120
+      "duration_sec": 180
     },
     {
       "id": "follow",
       "name": "한 점 따라가기",
       "type": "practice",
       "need": [
+        "focus",
         "soothe"
       ],
       "target_states": [
-        "주의가 자꾸 흩어짐"
+        "머리가 복잡해서 아무것도 손에 안 잡힌다",
+        "가만히 있으면 생각이 더 몰려온다",
+        "머리를 좀 비우고 싶어"
       ],
       "safety_level": "general",
-      "duration_sec": 80
+      "duration_sec": 70
     },
     {
-      "id": "stop",
-      "name": "STOP",
+      "id": "catch",
+      "name": "딴짓 잡기",
+      "type": "practice",
+      "need": [
+        "focus"
+      ],
+      "target_states": [
+        "집중하려는데 다른 생각이 너무 많이 떠오른다",
+        "딴생각이 계속 들어서 괴롭다",
+        "딴생각이 드는 게 자책이 된다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 180
+    },
+    {
+      "id": "order",
+      "name": "순서대로",
+      "type": "tool",
+      "need": [
+        "focus"
+      ],
+      "target_states": [
+        "집중하는 게 너무 힘들다",
+        "집중력이 전보다 떨어진 것 같다",
+        "머리가 안 돌아가서 시동이 필요하다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 90
+    },
+    {
+      "id": "memory",
+      "name": "집중력 카드",
+      "type": "tool",
+      "need": [
+        "focus"
+      ],
+      "target_states": [
+        "방금 뭐 하려고 했는지 자꾸 까먹는다",
+        "머리를 좀 비우고 싶다",
+        "머릿속이 복잡해서 괴롭다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 120
+    },
+    {
+      "id": "still",
+      "name": "가만히",
+      "type": "practice",
+      "need": [
+        "focus",
+        "soothe"
+      ],
+      "target_states": [
+        "생각도 많고 할 것도 많아서 정신이 없다",
+        "쉬어야 하는 걸 알면서 계속 뭘 하고 있다",
+        "잠깐 멈추는 게 안 된다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 90
+    },
+    {
+      "id": "together",
+      "name": "같이 집중해요",
+      "type": "practice",
+      "need": [
+        "focus",
+        "connect"
+      ],
+      "target_states": [
+        "할 일이 많은데 집중이 하나도 안 된다",
+        "누가 옆에서 좀 도와줬으면 좋겠다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 600
+    },
+    {
+      "id": "starcount",
+      "name": "별 세기",
+      "type": "practice",
+      "need": [
+        "sleep"
+      ],
+      "target_states": [
+        "자려고 누웠는데 잠이 안 온다",
+        "잠은 안 오는데 생각만 많아진다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 180
+    },
+    {
+      "id": "winddown",
+      "name": "스르르",
+      "type": "practice",
+      "need": [
+        "sleep"
+      ],
+      "target_states": [
+        "아무것도 하기 싫고 그냥 누워 있고 싶다",
+        "잠들고 싶은데 폰을 못 놓겠다",
+        "몸은 지쳤는데 잠이 안 온다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 600
+    },
+    {
+      "id": "bodyscan",
+      "name": "몸 훑기",
+      "type": "practice",
+      "need": [
+        "sleep",
+        "soothe"
+      ],
+      "target_states": [
+        "생각이 너무 많아서 잠들기가 어렵다",
+        "오늘 못 잘까봐 미리부터 걱정이 된다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 120
+    },
+    {
+      "id": "smash",
+      "name": "터뜨리기",
+      "type": "practice",
+      "need": [
+        "discharge"
+      ],
+      "target_states": [
+        "화가 치밀어 뭐라도 해야할 것 같다",
+        "화를 참기가 어렵다",
+        "너무 짜증이 난다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 120
+    },
+    {
+      "id": "plates",
+      "name": "접시 깨기",
+      "type": "practice",
+      "need": [
+        "discharge"
+      ],
+      "target_states": [
+        "속이 터질 것 같다",
+        "소리 지르고 싶다",
+        "화가 치밀어 오른다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 120
+    },
+    {
+      "id": "cooldown",
+      "name": "식히기",
       "type": "practice",
       "need": [
         "soothe"
       ],
       "target_states": [
-        "충동이 올라옴",
-        "행동 직전 멈춤 필요"
+        "화가 너무 나는데 진정 좀 해야할 것 같다",
+        "너무 열받는다",
+        "가슴이 두근거린다"
       ],
-      "safety_level": "crisis-bridge",
+      "safety_level": "general",
       "duration_sec": 60
+    },
+    {
+      "id": "nameanger",
+      "name": "화에 이름 붙이기",
+      "type": "tool",
+      "need": [
+        "organize"
+      ],
+      "target_states": [
+        "화가 가시지 않고 계속 곱씹힌다",
+        "왜 이렇게 화가 나는지 나도 모르겠다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 150
+    },
+    {
+      "id": "tinymission",
+      "name": "소소한 미션",
+      "type": "practice",
+      "need": [
+        "act",
+        "play"
+      ],
+      "target_states": [
+        "뭐라도 하나 하고 나면 나을 것 같다",
+        "뭘 할지 정하는 것부터 귀찮다",
+        "뭐라도 기분이 나아지는게 있었으면 좋겠다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 60
+    },
+    {
+      "id": "whimsy",
+      "name": "오늘의 엉뚱 질문",
+      "type": "practice",
+      "need": [
+        "play"
+      ],
+      "target_states": [
+        "계속 곱씹게 된다",
+        "이 생각 좀 그만하고 싶다",
+        "여기서 좀 벗어나고 싶다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 90
+    },
+    {
+      "id": "squishtoy",
+      "name": "말랑 토이",
+      "type": "practice",
+      "need": [
+        "play",
+        "soothe"
+      ],
+      "target_states": [
+        "심심하다",
+        "공허하다",
+        "마음이 무겁다"
+      ],
+      "safety_level": "general",
+      "duration_sec": 120
     }
   ]
 }
